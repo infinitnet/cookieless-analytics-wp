@@ -1,0 +1,9 @@
+# No trailing slash: a git worktree links these to the main checkout, and a symlink is not a directory.
+/node_modules
+/vendor
+/dist/
+/.phpunit.cache/
+/.playground/
+/test-results/
+*.log
+.DS_Store

@@ -1,0 +1,49 @@
+{
+	"name": "cookieless-analytics-for-woocommerce",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Development scripts for Cookieless Analytics for WooCommerce.",
+	"license": "GPL-2.0-or-later",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"zip": "python3 -I scripts/build-zip.py build --out dist",
+		"zip:verify": "python3 -I scripts/build-zip.py verify dist/cookieless-analytics-for-woocommerce.zip",
+		"plugin-version": "python3 -I scripts/build-zip.py version",
+		"lint": "node scripts/php.mjs lint",
+		"lint:php": "node scripts/php.mjs syntax",
+		"test": "node scripts/php.mjs test",
+		"playground": "node scripts/playground.mjs",
+		"playground:smoke": "node scripts/playground.mjs --smoke",
+		"playground:min": "node scripts/playground.mjs --min --smoke",
+		"test:uninstall": "node --max-old-space-size=512 scripts/playground-uninstall.mjs",
+		"i18n:pot": "node scripts/make-pot.mjs",
+		"i18n:check": "node scripts/make-pot.mjs --check",
+		"test:i18n": "node --max-old-space-size=512 scripts/playground-i18n.mjs",
+		"scrub": "node scripts/scrub-check.mjs --require",
+		"mock-engine": "node --max-old-space-size=512 tools/mock-engine/cli.mjs",
+		"test:mock": "node --max-old-space-size=512 --test --test-concurrency=1 tools/mock-engine/mock-engine.test.mjs",
+		"test:playground": "node --max-old-space-size=512 tools/run-tests.mjs --playground",
+		"test:e2e": "node --max-old-space-size=512 tools/run-tests.mjs --e2e",
+		"test:harness": "node --max-old-space-size=512 tools/run-tests.mjs",
+		"test:harness:strict": "node --max-old-space-size=512 tools/run-tests.mjs --strict",
+		"test:store": "node --max-old-space-size=512 tools/run-tests.mjs --wc --only store-",
+		"test:store:playground": "node --max-old-space-size=512 tools/run-tests.mjs --playground --wc --only store-",
+		"test:store:e2e": "node --max-old-space-size=512 tools/run-tests.mjs --e2e --wc --only store-",
+		"test:store:strict": "node --max-old-space-size=512 tools/run-tests.mjs --wc --only store- --strict",
+		"test:mutations": "node --max-old-space-size=512 tools/mutate.mjs",
+		"test:proxy": "node --max-old-space-size=512 tools/run-tests.mjs --only proxy",
+		"test:proxy:mutations": "node --max-old-space-size=512 cookieless-analytics-for-woocommerce/tests/unit/Proxy/mutate-proxy.mjs",
+		"test:proxy:engine": "node --max-old-space-size=512 cookieless-analytics-for-woocommerce/tests/unit/Proxy/engine-conformance.mjs",
+		"test:serve": "node --max-old-space-size=512 tools/run-tests.mjs --wc --serve",
+		"test:plugin-check": "node --max-old-space-size=512 tools/plugin-check.mjs",
+		"wporg:assets": "node --max-old-space-size=512 tools/wporg-assets/render.mjs",
+		"wporg:screenshots": "node --max-old-space-size=512 tools/wporg-assets/screenshots.mjs"
+	},
+	"devDependencies": {
+		"@wp-playground/cli": "3.1.66",
+		"playwright-core": "1.65.1"
+	}
+}

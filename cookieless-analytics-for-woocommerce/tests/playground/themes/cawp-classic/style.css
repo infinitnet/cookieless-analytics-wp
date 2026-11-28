@@ -1,0 +1,10 @@
+/*
+Theme Name: CAWP Classic Test
+Description: Minimal classic theme for the Playground suites: wp_head() before the content, wp_footer() after it.
+Version: 1.0.0
+Requires at least: 7.0
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+Text Domain: cawp-classic
+*/
+body { font-family: sans-serif; margin: 2rem; }

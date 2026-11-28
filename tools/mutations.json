@@ -1,0 +1,156 @@
+{
+	"about": "Source level deliberate breaks for tools/mutate.mjs. Each entry edits one guarded line in a scratch copy of the plugin, runs the named suite and passes only when the suite goes red. Anchors are searched in every file under `dir` (relative to the plugin directory), so they survive a file split inside a lane; an anchor that matches nothing reports the mutation as pending (code not merged or changed), never as caught. Hook level breaks that need no source edit live in tests/playground/store-mutations.test.mjs. The full list with the reason for each is tests/playground/MUTATIONS.md.",
+	"mutations": [
+		{
+			"id": "outbox-not-unique",
+			"guards": "dedupe layer 2: unique key on (order, operation, reference)",
+			"dir": "src/Woo/Queue",
+			"find": "UNIQUE KEY",
+			"replace": "KEY",
+			"suite": "store-orders",
+			"cases": "dedupe",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "reported-state-not-saved",
+			"guards": "dedupe layer 3 and refund gating: reported state saved on the order",
+			"dir": "src/Woo/Orders",
+			"find": "->save_meta_data()",
+			"replace": "->get_id()",
+			"suite": "store-orders",
+			"cases": "partial refunds|dedupe",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "refund-not-queued",
+			"guards": "a refund of a reported order is queued once (reconciler decision)",
+			"dir": "src/Woo/Orders",
+			"find": "! \\$reported->has_refund\\(",
+			"replace": "$reported->has_refund(",
+			"suite": "store-orders",
+			"cases": "partial refunds",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "void-not-sent",
+			"guards": "a cancelled, failed, trashed or deleted reported order is voided",
+			"dir": "src/Woo/Orders",
+			"find": "Row::OP_VOID, '', Row::DUE",
+			"replace": "Row::OP_VOID, '', Row::SKIPPED",
+			"suite": "store-orders",
+			"cases": "cancel voids|trash voids",
+			"env": {
+				"CAWP_STORAGE_MODES": "posts"
+			}
+		},
+		{
+			"id": "cart-emptied-ignored",
+			"guards": "no remove_from_cart when WooCommerce empties the cart after an order",
+			"dir": "src/Woo/Page",
+			"find": "'woocommerce_cart_emptied'",
+			"replace": "'cawp_test_never_fired'",
+			"suite": "store-page",
+			"cases": "empties the cart"
+		},
+		{
+			"id": "retry-after-ignored",
+			"guards": "429 waits Retry-After, not a full backoff step",
+			"dir": "src",
+			"find": "'retry-after'",
+			"replace": "'x-cawp-test-none'",
+			"flags": "i",
+			"suite": "store-orders",
+			"cases": "429",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "redirects-followed",
+			"guards": "the key never follows a redirect (redirection => 0)",
+			"dir": "src",
+			"find": "'redirection'\\s*=>\\s*0",
+			"replace": "'redirection' => 5",
+			"suite": "store-orders",
+			"cases": "redirect",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "sec-fetch-site-ignored",
+			"guards": "sync endpoint refuses cross-site calls",
+			"dir": "src/Woo/Page",
+			"find": "'same-origin'",
+			"replace": "'cross-site'",
+			"suite": "store-page",
+			"cases": "Sec-Fetch-Site"
+		},
+		{
+			"id": "sid-pattern-loose",
+			"guards": "session ids are checked against the engine pattern (Limits::SID_RE) before use",
+			"dir": "src/Engine",
+			"find": "SID_RE(\\s+)= '/\\^\\[a-z0-9\\]\\{20\\}\\$/D'",
+			"replace": "SID_RE$1= '/^[A-Za-z0-9-]{1,64}$/D'",
+			"suite": "store-orders",
+			"cases": "malformed session id",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "objected-full-payload",
+			"guards": "an order of a visitor who objected carries the amount only (no properties, no line items)",
+			"dir": "src/Woo/Orders",
+			"find": "if \\( \\$amount_only \\) \\{",
+			"replace": "if ( false ) {",
+			"suite": "store-orders",
+			"cases": "opt-out flag: purchase without session",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "no-automatic-probe",
+			"guards": "a paused queue repeats the key check on its own and resumes",
+			"dir": "src/Woo/Queue",
+			"find": "\\$this->state->probe_at\\(\\) <= \\$now && ",
+			"replace": "false && ",
+			"suite": "store-orders",
+			"cases": "resumes on its own",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "reported-state-in-rest",
+			"guards": "the reported state is removed from WooCommerce REST order answers",
+			"dir": "src/Woo/Orders",
+			"find": "add_filter\\( 'woocommerce_rest_prepare_shop_order_object'",
+			"replace": "add_filter( 'cawp_mutated_away'",
+			"suite": "store-orders",
+			"cases": "REST order answers",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		},
+		{
+			"id": "objection-not-kept-on-order",
+			"guards": "the objection stored on the order decides a sale row written later and a subscription renewal",
+			"dir": "src/Woo/Orders",
+			"find": "return method_exists\\( \\$order, 'get_meta' \\) && '1' ===",
+			"replace": "return false && '1' ===",
+			"suite": "store-orders",
+			"cases": "opt-out flag kept on the order: a later",
+			"env": {
+				"CAWP_STORAGE_MODES": "hpos"
+			}
+		}
+	]
+}
