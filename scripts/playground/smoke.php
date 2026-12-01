@@ -10,7 +10,7 @@ declare( strict_types=1 );
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-$cawp_file   = 'cookieless-analytics-for-woocommerce/cookieless-analytics-for-woocommerce.php';
+$cawp_file   = 'infinitnet-cookieless-analytics/infinitnet-cookieless-analytics.php';
 $cawp_checks = array();
 
 $cawp_checks['plugin_active']      = is_plugin_active( $cawp_file );
@@ -34,7 +34,7 @@ if ( null !== $cawp_wc ) {
 $cawp_notices = array();
 set_error_handler( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- collects notices of the plugin during the checks.
 	static function ( int $no, string $text, string $file = '', int $line = 0 ) use ( &$cawp_notices ): bool {
-		if ( str_contains( $file, 'cookieless-analytics-for-woocommerce' ) ) {
+		if ( str_contains( $file, 'infinitnet-cookieless-analytics' ) ) {
 			$cawp_notices[] = "{$no} {$text} {$file}:{$line}";
 		}
 		return false;
@@ -109,7 +109,7 @@ restore_error_handler();
 $cawp_checks['core_no_plugin_notice'] = array() === $cawp_notices;
 
 $cawp_last = error_get_last();
-$cawp_checks['no_plugin_php_error'] = ! ( is_array( $cawp_last ) && str_contains( (string) $cawp_last['file'], 'cookieless-analytics-for-woocommerce' ) );
+$cawp_checks['no_plugin_php_error'] = ! ( is_array( $cawp_last ) && str_contains( (string) $cawp_last['file'], 'infinitnet-cookieless-analytics' ) );
 
 file_put_contents(
 	'/cawp-out/smoke.json',

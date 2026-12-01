@@ -24,7 +24,7 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { CACHE_DIR as cache, cached as download, ROOT as root } from "./lib/zip-cache.mjs";
 
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const LATEST = { php: "8.5", wp: "7.1.5", wc: "11.3.1" };
 const MINIMUM = { php: "8.1", wp: "7.0", wc: "11.2.0" };
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Uninstall and network checks in WordPress Playground (Node, WebAssembly, no Docker): seeds every kind of plugin
 // data, deactivates, runs WordPress's own uninstall_plugin() (which includes uninstall.php) and reads what is left
-// with SQL. Steps live in cookieless-analytics-for-woocommerce/tests/playground/uninstall/uninstall-steps.php; each blueprint
+// with SQL. Steps live in infinitnet-cookieless-analytics/tests/playground/uninstall/uninstall-steps.php; each blueprint
 // runPHP step is its own request, so the uninstall request does not have the plugin loaded.
 //
 // Usage: node scripts/playground-uninstall.mjs [--run single-on|single-off|multisite] [--php 8.5] [--wp 7.1.5]
@@ -22,7 +22,7 @@ import { basename, join } from "node:path";
 import { assertDisk } from "../tools/lib/host.mjs";
 import { CACHE_DIR, cached, ROOT } from "./lib/zip-cache.mjs";
 
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const FILE = `${SLUG}/${SLUG}.php`;
 const STEPS = `/wordpress/wp-content/plugins/${SLUG}/tests/playground/uninstall/uninstall-steps.php`;
 const KEYS = { 1: "aaaaaaaaaa0123456789", 2: "bbbbbbbbbb0123456789", 3: "cccccccccc0123456789" };

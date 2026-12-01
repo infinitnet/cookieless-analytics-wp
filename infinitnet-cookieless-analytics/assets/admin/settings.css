@@ -1,0 +1,37 @@
+/* Settings page of Infinitnet Cookieless Analytics for WooCommerce; printed inline on that page only. */
+.cawp-settings .cawp-choice-note {
+	margin: 0 0 0.75em 1.75em;
+}
+.cawp-settings .cawp-secret-state {
+	margin-top: 0;
+}
+.cawp-settings .cawp-test {
+	margin: 1.5em 0;
+}
+.cawp-settings .cawp-status {
+	max-width: 960px;
+	margin-top: 1em;
+}
+.cawp-settings .cawp-status th {
+	width: 14em;
+}
+.cawp-settings .cawp-dot {
+	display: inline-block;
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 50%;
+	margin-right: 0.3em;
+	background: #8c8f94;
+}
+.cawp-settings .cawp-level-ok .cawp-dot {
+	background: #00a32a;
+}
+.cawp-settings .cawp-level-warning .cawp-dot {
+	background: #dba617;
+}
+.cawp-settings .cawp-level-error .cawp-dot {
+	background: #d63638;
+}
+.cawp-settings [hidden] {
+	display: none;
+}

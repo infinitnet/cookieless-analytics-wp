@@ -20,7 +20,7 @@ use WordPress\Plugin_Check\Checker\Runtime_Environment_Setup;
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-const CAWP_PC_SLUG = 'cookieless-analytics-for-woocommerce';
+const CAWP_PC_SLUG = 'infinitnet-cookieless-analytics';
 
 /** Runner with fixed parameters: the plugin, all checks, experimental checks on, mode "new". */
 final class CAWP_Plugin_Check_Runner extends Abstract_Check_Runner {

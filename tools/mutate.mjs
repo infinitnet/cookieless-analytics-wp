@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { assertDisk } from "./lib/host.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => {

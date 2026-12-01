@@ -67,8 +67,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: cookieless-analytics-for-woocommerce-${{ steps.version.outputs.version }}
-          path: dist/cookieless-analytics-for-woocommerce.zip
+          name: infinitnet-cookieless-analytics-${{ steps.version.outputs.version }}
+          path: dist/infinitnet-cookieless-analytics.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -80,10 +80,10 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          gh release create "$TAG" dist/cookieless-analytics-for-woocommerce.zip \
+          gh release create "$TAG" dist/infinitnet-cookieless-analytics.zip \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
-            --title "Cookieless Analytics for WooCommerce ${TAG#v}" \
+            --title "Infinitnet Cookieless Analytics for WooCommerce ${TAG#v}" \
             --notes "Installable WordPress ZIP built from ${GITHUB_SHA}. Upload it under Plugins, Add New Plugin, Upload Plugin."
 
       - name: Report skipped release

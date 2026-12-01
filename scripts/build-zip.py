@@ -20,7 +20,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SLUG = "cookieless-analytics-for-woocommerce"
+SLUG = "infinitnet-cookieless-analytics"
 PLUGIN_DIR = ROOT / SLUG
 MAIN = PLUGIN_DIR / f"{SLUG}.php"
 README = PLUGIN_DIR / "readme.txt"

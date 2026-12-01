@@ -1,4 +1,4 @@
-# Cookieless Analytics for WooCommerce
+# Infinitnet Cookieless Analytics for WooCommerce
 
 A WordPress plugin that connects a WordPress site, and its WooCommerce shop, to a [Cookieless Analytics](https://infinitnet.io/cookieless-analytics/) install that you run. It keeps no reports and no analytics data in WordPress: everything it counts is stored by the engine.
 
@@ -26,7 +26,7 @@ Then register your WordPress site in the engine admin and create an API key as d
 
 ## Install
 
-Download `cookieless-analytics-for-woocommerce.zip` from the latest [release](../../releases/latest), then upload it under Plugins, Add New Plugin, Upload Plugin. Setup steps are in [docs/setup.md](docs/setup.md).
+Download `infinitnet-cookieless-analytics.zip` from the latest [release](../../releases/latest), then upload it under Plugins, Add New Plugin, Upload Plugin. Setup steps are in [docs/setup.md](docs/setup.md).
 
 ## Documentation
 
@@ -35,11 +35,11 @@ Download `cookieless-analytics-for-woocommerce.zip` from the latest [release](..
 - [docs/setup.md](docs/setup.md): setup guide for this plugin
 - [docs/compatibility.md](docs/compatibility.md): tested and untested combinations
 - [docs/PLAN.md](docs/PLAN.md): design and decisions
-- [readme.txt](cookieless-analytics-for-woocommerce/readme.txt): the WordPress.org listing text
+- [readme.txt](infinitnet-cookieless-analytics/readme.txt): the WordPress.org listing text
 
 ## Repository layout
 
-- `cookieless-analytics-for-woocommerce/`: the installable plugin
+- `infinitnet-cookieless-analytics/`: the installable plugin
 - `.wordpress-org/`: WordPress.org listing assets (icons, banners, screenshots), not part of the ZIP
 - `tests-e2e/`, `tools/`, `scripts/`: test harness, mock engine and build scripts
 
@@ -50,7 +50,7 @@ composer install
 npm ci
 npm test            # PHPUnit
 npm run lint        # PHPCS
-npm run zip         # build dist/cookieless-analytics-for-woocommerce.zip
+npm run zip         # build dist/infinitnet-cookieless-analytics.zip
 npm run zip:verify
 ```
 

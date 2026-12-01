@@ -1,0 +1,1079 @@
+# Copyright (C) 2026 Infinitnet
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Infinitnet Cookieless Analytics for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/infinitnet/cookieless-analytics-wp/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T07:31:48+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: infinitnet-cookieless-analytics\n"
+
+#. Plugin Name of the plugin
+#: infinitnet-cookieless-analytics.php
+#: src/Admin/PrivacyText.php:32
+msgid "Infinitnet Cookieless Analytics for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: infinitnet-cookieless-analytics.php
+msgid "https://github.com/infinitnet/cookieless-analytics-wp"
+msgstr ""
+
+#. Description of the plugin
+#: infinitnet-cookieless-analytics.php
+msgid "Connects this site and its WooCommerce shop to a Cookieless Analytics install: prints the page script, offers the opt-out control and reports the store funnel and its revenue."
+msgstr ""
+
+#. Author of the plugin
+#: infinitnet-cookieless-analytics.php
+msgid "Infinitnet"
+msgstr ""
+
+#. Author URI of the plugin
+#: infinitnet-cookieless-analytics.php
+msgid "https://github.com/infinitnet"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: running PHP version.
+#: infinitnet-cookieless-analytics.php:60
+#, php-format
+msgid "Infinitnet Cookieless Analytics for WooCommerce needs PHP %1$s or newer; this site runs %2$s."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: running WordPress version.
+#: infinitnet-cookieless-analytics.php:62
+#, php-format
+msgid "Infinitnet Cookieless Analytics for WooCommerce needs WordPress %1$s or newer; this site runs %2$s."
+msgstr ""
+
+#. translators: 1: number of checks so far, 2: seconds left before the test gives up.
+#: src/Admin/ConnectionCheck.php:248
+#, php-format
+msgid "Waiting for the engine to apply the proxy secret: %1$d check so far, at most %2$d seconds left."
+msgid_plural "Waiting for the engine to apply the proxy secret: %1$d checks so far, at most %2$d seconds left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ConnectionCheck.php:303
+msgid "The engine has not confirmed the proxy secret yet. A new or rotated secret takes up to a minute to reach every engine server, so the check repeats for about a minute before it reports a failure."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:308
+msgid "The engine answered and its script path, event path and namespace were saved."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:310
+msgid "The engine accepted the API key. Its scope and site are checked when orders are sent."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:312
+msgid "The proxy secret belongs to this site key. The tag can load through WordPress."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:317
+msgid "Enter the engine URL first."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:319
+msgid "Not checked, because the engine URL did not answer as a Cookieless Analytics install. No secret was sent."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:321
+msgid "The engine did not answer in time."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:323
+msgid "The engine could not be reached (DNS, connection or TLS error)."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:325
+msgid "The engine URL is not allowed as a request target."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/Admin/ConnectionCheck.php:328
+#, php-format
+msgid "The engine URL answered with a redirect (HTTP %d). Enter the final https origin; redirects are never followed."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/Admin/ConnectionCheck.php:331
+#, php-format
+msgid "The engine answered with HTTP %d."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:335
+msgid "The answer is not the discovery answer of a Cookieless Analytics install. Check the engine URL."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:339
+msgid "The discovery answer holds a path or namespace the plugin cannot use. The previous values stay in use."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:341
+msgid "No API key is set. Orders are not reported until one is."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:343
+msgid "The stored secret can no longer be read, usually because the site salts changed. Enter it again."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:345
+msgid "The constant in wp-config.php does not have the form of this secret."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:347
+msgid "The engine does not know this API key, or it was revoked or has expired."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:349
+msgid "The engine limits calls with this key right now. Try again in a minute."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:351
+msgid "The engine gave an answer the plugin does not expect."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:353
+msgid "Not checked: this engine install has no WordPress proxy mode (it needs engine 1.4.0 or newer)."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:355
+msgid "Not checked: enter the client site key first."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:357
+msgid "Not checked: no proxy secret is set."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:359
+msgid "The engine refused the proxy secret for this site key (unknown site key, no secret set for the site, or a wrong secret)."
+msgstr ""
+
+#: src/Admin/ConnectionCheck.php:361
+msgid "Unknown result."
+msgstr ""
+
+#: src/Admin/Notices.php:104
+msgid "Order reporting is paused: the engine refused the API key, the site id or the site. The orders wait in the queue."
+msgstr ""
+
+#: src/Admin/Notices.php:106
+msgid "A stored secret can no longer be read, usually because the site salts changed. Enter the API key or the proxy secret again."
+msgstr ""
+
+#: src/Admin/Notices.php:108
+msgid "CAWP_API_KEY or CAWP_PROXY_KEY in wp-config.php does not have the right form, so it is not used."
+msgstr ""
+
+#: src/Admin/Notices.php:110
+msgid "Enter the engine URL and the client site key, then run Test connection. Until then no script tag is printed."
+msgstr ""
+
+#: src/Admin/Notices.php:112
+msgid "This site does not use https. The engine drops events from a site that is not served over https."
+msgstr ""
+
+#: src/Admin/Notices.php:114
+msgid "The WordPress proxy is chosen but not in effect, so the tag loads directly from the engine. See the Status tab for the reason."
+msgstr ""
+
+#: src/Admin/Notices.php:116
+msgid "Order reports have been waiting for more than six hours. Check that WP-Cron and Action Scheduler run; a session id older than one day can no longer be attached."
+msgstr ""
+
+#: src/Admin/Notices.php:118
+msgid "No API key is set, so orders are not reported. Create a key with the scope write:events for this site."
+msgstr ""
+
+#: src/Admin/Notices.php:120
+msgid "Some orders were not reported because the engine does not accept their currency. The Status tab shows how many."
+msgstr ""
+
+#: src/Admin/Notices.php:122
+msgid "This site cannot encrypt secrets. Define CAWP_API_KEY (and CAWP_PROXY_KEY for the proxy) in wp-config.php."
+msgstr ""
+
+#: src/Admin/Notices.php:143
+#: src/Proxy/Boot.php:349
+msgid "Cookieless Analytics:"
+msgstr ""
+
+#: src/Admin/Notices.php:146
+#: src/Admin/SettingsPage.php:431
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/PrivacyText.php:48
+#: src/Frontend/Boot.php:239
+msgid "Stop counting my visits"
+msgstr ""
+
+#: src/Admin/PrivacyText.php:50
+msgid "This text describes what the plugin and the analytics engine it connects to do. Check it against your engine and store settings, add the legal basis that applies to your site, and put the opt-out control on this page with the shortcode [cookieless_analytics_optout] or the opt-out block."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:52
+msgid "Suggested text:"
+msgstr ""
+
+#: src/Admin/PrivacyText.php:54
+msgid "We measure visits to this site with Cookieless Analytics, which runs on a server we control."
+msgstr ""
+
+#. translators: %s: host name of the analytics engine, for example www.example.com.
+#: src/Admin/PrivacyText.php:56
+#, php-format
+msgid "We measure visits to this site with Cookieless Analytics, which runs on a server we control at %s."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:57
+msgid "It sets no cookies and stores nothing on your device, unless you use the opt-out control described below. To count visits it receives the address of the page, the referring page, your browser, operating system and device class, your language, your country and how long and how far you view the page. Your IP address is shortened and, together with your browser family, turned into a key that changes every day; neither your IP address nor your full user agent is stored."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:60
+msgid "Your browser sends these data to our WordPress server, which forwards them with your IP address to the analytics engine. WordPress does not store your IP address; to limit the request rate it keeps a keyed hash of it, under a key that changes every day, for about 100 seconds after your last page event."
+msgstr ""
+
+#. translators: %s: label of the opt-out control, for example "Stop counting my visits".
+#: src/Admin/PrivacyText.php:64
+#, php-format
+msgid "You can stop the counting of your visits with the \"%s\" control on this page. It keeps one flag in your browser's local storage on this site; while the flag is set, your browser sends nothing. Use the control again to remove the flag. Depending on our settings, a browser that sends Global Privacy Control is not counted either."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:67
+msgid "When you place an order, our server reports it to the analytics engine: the order amount and currency, the order time, an order reference made of the order's internal id in our shop and a keyed hash, tax, shipping and discount totals, coupon codes, payment and shipping method, and the products with quantity and price. Your name, email address, postal address and payment details are never sent. To link the order to your visit, the session id of your visit waits with the order report and is used for at most 24 hours; a scheduled job then deletes it."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:69
+msgid "If you used the opt-out control, or we honor your browser's Global Privacy Control signal, your order is not reported, and neither are the renewals of a subscription you bought that way."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:70
+msgid "If you used the opt-out control, or we honor your browser's Global Privacy Control signal, only the order amount and currency, the order time and the order reference are reported, with no link to your visit, and the same holds for the renewals of a subscription you bought that way. Later refunds of such an order are still reported with their amount, currency and time, and a cancellation with the order reference only."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:71
+msgid "We can take an objection into account only for an order placed during a visit to this site while your opt-out was set or your browser sent the signal. Orders placed in other ways, for example by our staff, or before we set up this measurement, are reported as described above when they count, and so are the renewals of subscriptions bought that way."
+msgstr ""
+
+#: src/Admin/PrivacyText.php:72
+msgid "While you shop, the cart events of your visit wait on our server next to your cart session for at most 30 minutes, and the session id of your visit is used there for at most 24 hours."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:181
+msgid "Cookieless Analytics"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:174
+#: src/Admin/SettingsPage.php:342
+#: src/Admin/SettingsPage.php:372
+msgid "You do not have permission to manage these settings."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:182
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:202
+msgid "Outbound links, downloads, forms, screen width, link rules and privacy signals are set in the engine's Settings and apply to every site that loads its script. This page has no controls for them."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:208
+msgid "WooCommerce is not active. These settings apply once it is."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:215
+msgid "A suggested text for your privacy policy is in the privacy policy guide."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:217
+msgid "Open the guide"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:232
+#: src/Admin/StatusPanel.php:292
+msgid "Order queue"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:512
+msgid "Discovered from the engine"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:514
+msgid "Nothing yet. Save the engine URL, then run Test connection."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:518
+msgid "Script path"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:519
+msgid "Event path"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:520
+msgid "Namespace"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:521
+#: src/Admin/StatusPanel.php:131
+msgid "Proxy capability"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:521
+#: src/Admin/StatusPanel.php:132
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:521
+msgid "No"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:539
+#: src/Admin/StatusPanel.php:184
+msgid "Last test"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:560
+msgid "The repeated check could not reach this site. Run Test connection again."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:562
+msgid "Run Test connection again in a minute to see whether the engine accepted the proxy secret."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:576
+msgid "Reads the engine's discovery answer, checks the API key and, on engines with the proxy capability, the proxy secret. Save changes first."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:577
+msgid "Test connection"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:588
+msgid "Send test"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:589
+msgid "Sends one event with a reserved name to the keyed endpoint. The engine rejects it without storing anything, which proves the API key, its scope and the site. A pass resumes a paused queue."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:592
+msgid "Retry failed"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:593
+msgid "Puts the failed entries back in the queue for the next run."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:629
+msgid "Send test passed: the engine accepted the API key, its scope and the site. A paused queue runs again."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:635
+msgid "Send test failed. The row \"Last send test\" shows the answer; check the Connection tab."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:641
+msgid "The order queue is not ready: its table could not be created."
+msgstr ""
+
+#. translators: %s: number of entries.
+#: src/Admin/SettingsPage.php:649
+msgid "No failed entries to retry."
+msgstr ""
+
+#. translators: %s: number of entries.
+#: src/Admin/SettingsPage.php:649
+#, php-format
+msgid "%s failed entry is back in the queue."
+msgid_plural "%s failed entries are back in the queue."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/SettingsPage.php:671
+msgid "Script tag to copy"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:672
+msgid "Add this tag through your consent tool. It holds only the public client site key."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:718
+msgid "The browser loads the script from the engine and posts there. No WordPress request is involved."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:720
+msgid "Route the script path and the event path on this site's domain to the engine first, then choose this."
+msgstr ""
+
+#. translators: 1: script path, 2: event path.
+#: src/Admin/SettingsPage.php:722
+#, php-format
+msgid "Route %1$s and %2$s on this site's domain to the engine first, then choose this. The visitor's address must survive the hop."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:723
+msgid "WordPress forwards page views with the proxy secret. Only for a site at the domain root whose web server passes the event path to WordPress; every page view then costs at least two uncached PHP requests."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:749
+msgid "Not available: the last discovery answer has no proxy capability, so the tag loads directly from the engine. Save to keep the direct choice, or run Test connection again."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:752
+msgid "This site, through WordPress: offered once Test connection finds an engine with the proxy capability (1.4.0 or newer)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:777
+msgid "Paste here"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:777
+msgid "Paste a new value to replace it"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:784
+msgid "Delete the stored API key"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:784
+msgid "Delete the stored proxy secret"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:317
+msgid "Connection"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:318
+msgid "Script"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:319
+msgid "Store"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:320
+msgid "Privacy"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:321
+msgid "Status"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:333
+msgid "Engine URL"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:334
+msgid "The https origin of the site that runs Cookieless Analytics, for example https://www.example.com. No path."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:337
+msgid "Client site key"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:338
+msgid "The public key of this site from the engine admin (Definitions, Sites): 20 lowercase letters and digits. It is printed in the page."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:341
+msgid "Site id"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:342
+msgid "The engine site id of this client site, sent with orders. Leave it empty when this site is a linked host of the engine site."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:345
+#: src/Admin/StatusPanel.php:153
+msgid "API key"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:346
+msgid "Create a key with the scope write:events only, limited to this site. It is stored encrypted and never shown again. The constant CAWP_API_KEY in wp-config.php takes precedence."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:349
+msgid "Print the script tag"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:350
+msgid "Turn this off when a consent tool adds the tag. The snippet to copy is shown below."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:353
+msgid "Tag source"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:354
+msgid "Where the browser loads the script from and posts its events to."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:357
+#: src/Admin/StatusPanel.php:155
+msgid "Proxy secret"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:358
+msgid "The site's proxy secret from the engine admin (Sites tab), shown there once. It is stored encrypted and never shown again. The constant CAWP_PROXY_KEY in wp-config.php takes precedence."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:361
+msgid "Trusted address header"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:362
+msgid "Only behind a reverse proxy, load balancer or CDN: the header it sets with the visitor's address, for example cf-connecting-ip or x-forwarded-for. It is read only for connections from the trusted ranges below; otherwise the connection address is used. Leave it empty when visitors reach WordPress directly."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:365
+msgid "Trusted proxy ranges"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:366
+msgid "Address ranges of that reverse proxy or CDN, separated by commas, for example 127.0.0.1/32, 10.0.0.0/8. A list header is read from the right, skipping these ranges. Without ranges the header is never read."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:369
+msgid "Trusted country header"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:370
+msgid "Optional: the header in which that CDN states the visitor's country as two letters, for example cf-ipcountry. Read only from the trusted ranges. Without it proxied visits have no country."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:373
+msgid "Roles not counted"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:374
+msgid "Signed-in users with one of these roles get no tag and their orders are not reported. The engine's own editor exclusion does not cover client sites."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:377
+msgid "Skip pages whose address holds an order id"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:378
+msgid "Order received, order pay and view order pages get no tag, so order ids stay out of the page paths."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:381
+msgid "Opt-out label"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:382
+msgid "Text of the opt-out control while visits are counted. Empty uses \"Stop counting my visits\"."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:385
+msgid "Opted-out label"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:386
+msgid "Text of the control after a visitor opted out. Empty uses \"Count my visits again\"."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:389
+msgid "Product and list views"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:390
+msgid "view_item and view_item_list, sent by the page."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:393
+msgid "Cart events"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:394
+msgid "add_to_cart, remove_from_cart, view_cart, apply_coupon and remove_coupon, sent by the page."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:397
+msgid "Checkout steps"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:398
+msgid "begin_checkout from the page; add_shipping_info and add_payment_info from the server when the order is placed."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:401
+msgid "Orders and revenue"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:402
+msgid "purchase with the order total, refunds and voids, sent by the server with the API key."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:405
+msgid "Per line item events"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:406
+msgid "One purchase_item event per order line, up to 19 per order."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:409
+msgid "Coupon codes as values"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:410
+msgid "Off sends only whether a coupon was used, for shops with personal codes."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:413
+msgid "More countable order statuses"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:414
+msgid "Status slugs, separated by commas, that count as a purchase besides the paid statuses of WooCommerce. Default: on-hold, so bank transfer and check orders count when placed and are voided when cancelled."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:417
+msgid "Orders created outside checkout"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:418
+msgid "Also report orders created in the admin, by the REST API or by imports."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:421
+msgid "Do not report orders of visitors who objected"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:422
+msgid "Off reports such orders with the amount, currency, order time and order reference only: no session, no order details and no line items. On leaves them out completely."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:425
+msgid "Remove all plugin data on uninstall"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:426
+msgid "Deleting the plugin then removes its options, its order queue table and its order meta. Off keeps settings and reported order state for a later reinstall."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:429
+msgid "Debug log"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:430
+msgid "Writes one line per completed order queue run to the WooCommerce log (source infinitnet-cookieless-analytics): the number of calls, sent and failed entries and why it stopped. Keys, session ids, order references and addresses are never logged."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:442
+msgid "The engine (default)"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:443
+msgid "This site, through my edge rule"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:444
+msgid "This site, through WordPress"
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:460
+msgid "The WordPress proxy can only be chosen after Test connection found an engine with the proxy capability (1.4.0 or newer). The tag source was not changed."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/SettingsSchema.php:463
+#, php-format
+msgid "%s is set by a constant in wp-config.php. The entered value was ignored."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/SettingsSchema.php:466
+#, php-format
+msgid "%s could not be stored encrypted on this site. Define it as a constant in wp-config.php instead."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/SettingsSchema.php:469
+#, php-format
+msgid "%s does not have the expected form. Copy it again from the engine admin. Nothing was stored."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:472
+msgid "Engine URL: enter an https origin with a public host name and no path, for example https://www.example.com. The previous value was kept."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Admin/SettingsSchema.php:475
+#, php-format
+msgid "%s: the value is not valid. The previous value was kept."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:487
+msgid "The API key was stored encrypted. Run Test connection to check it."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:489
+msgid "The stored API key was deleted."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:491
+msgid "The proxy secret was stored encrypted. Run Test connection: the proxy is only used after the engine confirmed the secret."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:493
+msgid "The stored proxy secret was deleted."
+msgstr ""
+
+#: src/Admin/SettingsSchema.php:495
+msgid "The engine URL changed, so the discovered values were cleared and no tag is printed. Run Test connection."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:87
+msgid "The WordPress proxy is chosen, but the last discovery answer has no proxy capability. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:89
+msgid "The WordPress proxy is chosen, but no proxy secret is set. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:91
+msgid "The WordPress proxy is chosen, but the engine refused the proxy secret for this site key. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:93
+msgid "The WordPress proxy is chosen, but this site does not live at the root of its domain, and the page script always posts to the event path at the root. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:95
+msgid "The WordPress proxy is chosen, but the engine URL is this site's own address. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:97
+msgid "The WordPress proxy is chosen, but Test connection has not confirmed the proxy secret for this site key yet. The tag loads directly from the engine."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:116
+#: src/Admin/StatusPanel.php:119
+msgid "Engine"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:116
+msgid "Not connected. Enter the engine URL and the client site key, then run Test connection."
+msgstr ""
+
+#. translators: 1: engine origin, 2: time since the check, for example "5 minutes".
+#: src/Admin/StatusPanel.php:121
+#, php-format
+msgid "%1$s, discovery answer from %2$s ago"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:125
+msgid "Discovered"
+msgstr ""
+
+#. translators: 1: script path, 2: event path, 3: namespace.
+#: src/Admin/StatusPanel.php:127
+#, php-format
+msgid "script %1$s, events %2$s, namespace %3$s"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:132
+msgid "No (engine older than 1.4.0)"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:145
+msgid "Proxy"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:149
+msgid "Last proxy problem"
+msgstr ""
+
+#. translators: %s: time since the test, for example "5 minutes".
+#: src/Admin/StatusPanel.php:186
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:200
+msgid "Last send test"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:202
+msgid "Not run yet."
+msgstr ""
+
+#. translators: %s: time since the test, for example "5 minutes".
+#: src/Admin/StatusPanel.php:208
+#, php-format
+msgid "Passed, %s ago"
+msgstr ""
+
+#. translators: %s: time since the test, for example "5 minutes".
+#: src/Admin/StatusPanel.php:212
+#, php-format
+msgid "Unexpected: the engine stored the test event instead of rejecting its reserved name, %s ago"
+msgstr ""
+
+#. translators: 1: answer code, for example 401 or timeout, 2: time since the test, for example "5 minutes".
+#: src/Admin/StatusPanel.php:215
+#, php-format
+msgid "Failed (%1$s), %2$s ago"
+msgstr ""
+
+#. translators: %s: number of seconds.
+#: src/Admin/StatusPanel.php:245
+#, php-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of minutes.
+#: src/Admin/StatusPanel.php:250
+#, php-format
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of hours.
+#: src/Admin/StatusPanel.php:255
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of days.
+#: src/Admin/StatusPanel.php:259
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/StatusPanel.php:271
+msgid "Script tag"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:273
+msgid "Not printed: the connection is not set up."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:276
+msgid "Not printed by the plugin: \"Print the script tag\" is off, so another tool adds it."
+msgstr ""
+
+#. translators: %s: tag source, for example "The engine (default)".
+#: src/Admin/StatusPanel.php:281
+#, php-format
+msgid "Printed. Source: %s"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:294
+msgid "No order queue: WooCommerce is not active, or its order reporting has not started."
+msgstr ""
+
+#. translators: 1: rows waiting, 2: rows sent, 3: rows failed, 4: rows skipped.
+#: src/Admin/StatusPanel.php:301
+#, php-format
+msgid "%1$d waiting, %2$d sent, %3$d failed, %4$d skipped"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:305
+msgid "Queue state"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:305
+msgid "Paused because the engine refused the API key, the site id or the site, or answered with a redirect. Check the Connection tab. The queue checks the key again on its own one hour after the pause, then at doubling intervals up to once a day, and resumes when the check passes; a new pause within an hour of such a resume continues the doubling; a passing Send test, or a Test connection whose API key step and key check pass, resumes it at once."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:310
+msgid "Oldest waiting entry"
+msgstr ""
+
+#. translators: %s: age, for example "5 minutes".
+#: src/Admin/StatusPanel.php:312
+#, php-format
+msgid "%s old"
+msgstr ""
+
+#. translators: 1: error code, 2: time since the error, for example "5 minutes".
+#: src/Admin/StatusPanel.php:320
+#, php-format
+msgid "%1$s, %2$s ago"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:321
+msgid "Last error"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:325
+msgid "Unlisted currency"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Admin/StatusPanel.php:327
+#, php-format
+msgid "%d order not reported: the engine does not accept its currency"
+msgid_plural "%d orders not reported: the engine does not accept their currency"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/StatusPanel.php:334
+msgid "Orders without session"
+msgstr ""
+
+#. translators: 1: percentage, 2: purchases without session, 3: purchases reported.
+#: src/Admin/StatusPanel.php:336
+#, php-format
+msgid "%1$d%% (%2$d of %3$d reported purchases)"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:352
+msgid "Test: discovery"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:354
+msgid "Test: API key"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:356
+msgid "Test: proxy secret"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:370
+msgid "Set in wp-config.php"
+msgstr ""
+
+#. translators: %s: the 8 character public prefix of the API key.
+#: src/Admin/StatusPanel.php:372
+#, php-format
+msgid "Set in wp-config.php (%s...)"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:375
+msgid "Stored encrypted"
+msgstr ""
+
+#. translators: %s: the 8 character public prefix of the API key.
+#: src/Admin/StatusPanel.php:377
+#, php-format
+msgid "Stored encrypted (%s...)"
+msgstr ""
+
+#: src/Admin/StatusPanel.php:379
+msgid "Stored, but it can no longer be read (the site salts changed). Enter it again."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:381
+msgid "The constant in wp-config.php does not have the right form."
+msgstr ""
+
+#: src/Admin/StatusPanel.php:383
+msgid "Not set"
+msgstr ""
+
+#: src/Frontend/Boot.php:123
+msgid "Labels"
+msgstr ""
+
+#: src/Frontend/Boot.php:124
+msgid "Label while visits are counted"
+msgstr ""
+
+#: src/Frontend/Boot.php:125
+msgid "Label after the visitor opted out"
+msgstr ""
+
+#: src/Frontend/Boot.php:126
+msgid "Leave empty to use the label from the plugin settings."
+msgstr ""
+
+#: src/Frontend/Boot.php:127
+msgid "The engine script switches this button between both labels on the site."
+msgstr ""
+
+#: src/Frontend/Boot.php:204
+msgid "Only you see this note: the plugin is not connected to an engine yet, so this control has no effect."
+msgstr ""
+
+#: src/Frontend/Boot.php:205
+msgid "Only you see this note: the plugin does not print the script tag, so this control works only where another tool loads the script."
+msgstr ""
+
+#: src/Frontend/Boot.php:206
+msgid "Only you see this note: visits of your role are not counted, so this control has no effect for you. Visitors who are counted get a working control."
+msgstr ""
+
+#: src/Frontend/Boot.php:208
+msgid "Only you see this note: the script is not loaded on this page, so this control has no effect here."
+msgstr ""
+
+#: src/Frontend/Boot.php:240
+msgid "Count my visits again"
+msgstr ""
+
+#. translators: 1: event path such as /_/e, 2: the site's origin, 3: path of the site such as /blog/.
+#: src/Proxy/Boot.php:309
+#, php-format
+msgid "The WordPress proxy only works for a site at the root of its domain. The page script always posts to %1$s at the root of %2$s, and this site lives under %3$s, so WordPress never receives those posts. The tag loads directly from the engine. Choose the engine or an edge rule as the tag source."
+msgstr ""
+
+#: src/Proxy/Boot.php:315
+msgid "The engine URL is this site's own address, so the WordPress proxy would post to itself. It is off; enter the address of the engine install."
+msgstr ""
+
+#: src/Proxy/Boot.php:317
+msgid "The WordPress proxy dropped page views because the visitor's address could not be determined (the connection comes from a loopback address, or the trusted address header was missing or unreadable). Behind a reverse proxy or CDN, name its address header and list its address ranges on the Script tab."
+msgstr ""
+
+#: src/Proxy/Boot.php:319
+msgid "The engine refused proxied page views (403). Register this site's host name for the site in the engine admin (Definitions, Sites)."
+msgstr ""
+
+#: src/Proxy/Boot.php:322
+msgid "The engine did not answer proxied page views in time, so the proxy paused forwarding for a while. Page views of that time were not counted. The proxy tries again on its own."
+msgstr ""
+
+#: src/Proxy/Boot.php:324
+msgid "The engine answered proxied page views with an unexpected status. Run Test connection on the Connection tab."
+msgstr ""
+
+#: src/Woo/Orders/Boot.php:369
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: assets/blocks/opt-out/block.json
+msgctxt "block title"
+msgid "Visit counting opt-out"
+msgstr ""
+
+#: assets/blocks/opt-out/block.json
+msgctxt "block description"
+msgid "A button that lets visitors stop and resume the counting of their visits."
+msgstr ""
+
+#: assets/blocks/opt-out/block.json
+msgctxt "block keyword"
+msgid "privacy"
+msgstr ""
+
+#: assets/blocks/opt-out/block.json
+msgctxt "block keyword"
+msgid "opt-out"
+msgstr ""
+
+#: assets/blocks/opt-out/block.json
+msgctxt "block keyword"
+msgid "consent"
+msgstr ""

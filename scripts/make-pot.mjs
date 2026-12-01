@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes cookieless-analytics-for-woocommerce/languages/cookieless-analytics-for-woocommerce.pot with `wp i18n make-pot`, run by a WordPress
+// Writes infinitnet-cookieless-analytics/languages/infinitnet-cookieless-analytics.pot with `wp i18n make-pot`, run by a WordPress
 // Playground blueprint (Node, WebAssembly, no Docker). WP-CLI is downloaded once into .playground/cache, checked
 // against its published SHA-512, and mounted into Playground, so the run downloads nothing else.
 //
@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { CACHE_DIR, ROOT } from "./lib/zip-cache.mjs";
 
 const WP_CLI = "2.12.0";
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const POT = join(ROOT, SLUG, "languages", `${SLUG}.pot`);
 
 function curl(url, file) {
@@ -91,7 +91,7 @@ const main = () => {
 		`--slug=${SLUG}`,
 		`--domain=${SLUG}`,
 		"--exclude=tests",
-		`--package-name="Cookieless Analytics for WooCommerce"`,
+		`--package-name="Infinitnet Cookieless Analytics for WooCommerce"`,
 		`--headers='${headers}'`,
 	].join(" ");
 	const bp = join(work, "blueprint.json");

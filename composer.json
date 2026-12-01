@@ -1,6 +1,6 @@
 {
 	"name": "infinitnet/cookieless-analytics-wp",
-	"description": "Development tools for Cookieless Analytics for WooCommerce. The plugin has no runtime Composer dependencies.",
+	"description": "Development tools for Infinitnet Cookieless Analytics for WooCommerce. The plugin has no runtime Composer dependencies.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {

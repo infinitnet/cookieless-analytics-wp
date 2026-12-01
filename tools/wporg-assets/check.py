@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / ".wordpress-org"
-README = ROOT / "cookieless-analytics-for-woocommerce" / "readme.txt"
+README = ROOT / "infinitnet-cookieless-analytics" / "readme.txt"
 FIXED = {
     "icon-128x128.png": (128, 128),
     "icon-256x256.png": (256, 256),

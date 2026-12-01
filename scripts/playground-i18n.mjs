@@ -19,7 +19,7 @@ import { join } from "node:path";
 import { assertDisk } from "../tools/lib/host.mjs";
 import { ROOT } from "./lib/zip-cache.mjs";
 
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
 	const i = args.indexOf(name);

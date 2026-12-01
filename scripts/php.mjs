@@ -29,7 +29,7 @@ const run = (args) => {
 const [cmd, ...rest] = process.argv.slice(2);
 let status = 0;
 if (cmd === "syntax") {
-	const files = execFileSync("git", ["ls-files", "-z", "--", "cookieless-analytics-for-woocommerce/*.php", "cookieless-analytics-for-woocommerce/**/*.php"], { cwd: root, encoding: "utf8" })
+	const files = execFileSync("git", ["ls-files", "-z", "--", "infinitnet-cookieless-analytics/*.php", "infinitnet-cookieless-analytics/**/*.php"], { cwd: root, encoding: "utf8" })
 		.split("\0")
 		.filter(Boolean);
 	for (const f of files) {

@@ -30,7 +30,7 @@ export const PATTERNS = [
 ];
 
 /** Files that go into the plugin ZIP: the plugin directory without its tests. */
-export const isShipped = (path) => path.startsWith("cookieless-analytics-for-woocommerce/") && !path.startsWith("cookieless-analytics-for-woocommerce/tests/");
+export const isShipped = (path) => path.startsWith("infinitnet-cookieless-analytics/") && !path.startsWith("infinitnet-cookieless-analytics/tests/");
 
 /** Internal process wording that must not reach a shipped file (comments, strings, readme). */
 export const SHIPPED_PATTERNS = [

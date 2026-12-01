@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-	bootstrap="cookieless-analytics-for-woocommerce/tests/unit/bootstrap.php"
+	bootstrap="infinitnet-cookieless-analytics/tests/unit/bootstrap.php"
 	colors="true"
 	cacheDirectory=".phpunit.cache"
 	failOnWarning="true"
@@ -15,12 +15,12 @@
 	displayDetailsOnTestsThatTriggerWarnings="true">
 	<testsuites>
 		<testsuite name="unit">
-			<directory suffix="Test.php">cookieless-analytics-for-woocommerce/tests/unit</directory>
+			<directory suffix="Test.php">infinitnet-cookieless-analytics/tests/unit</directory>
 		</testsuite>
 	</testsuites>
 	<source>
 		<include>
-			<directory suffix=".php">cookieless-analytics-for-woocommerce/src</directory>
+			<directory suffix=".php">infinitnet-cookieless-analytics/src</directory>
 		</include>
 	</source>
 	<php>

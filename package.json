@@ -1,8 +1,8 @@
 {
-	"name": "cookieless-analytics-for-woocommerce",
+	"name": "infinitnet-cookieless-analytics",
 	"version": "1.0.0",
 	"private": true,
-	"description": "Development scripts for Cookieless Analytics for WooCommerce.",
+	"description": "Development scripts for Infinitnet Cookieless Analytics for WooCommerce.",
 	"license": "GPL-2.0-or-later",
 	"type": "module",
 	"engines": {
@@ -10,7 +10,7 @@
 	},
 	"scripts": {
 		"zip": "python3 -I scripts/build-zip.py build --out dist",
-		"zip:verify": "python3 -I scripts/build-zip.py verify dist/cookieless-analytics-for-woocommerce.zip",
+		"zip:verify": "python3 -I scripts/build-zip.py verify dist/infinitnet-cookieless-analytics.zip",
 		"plugin-version": "python3 -I scripts/build-zip.py version",
 		"lint": "node scripts/php.mjs lint",
 		"lint:php": "node scripts/php.mjs syntax",
@@ -35,8 +35,8 @@
 		"test:store:strict": "node --max-old-space-size=512 tools/run-tests.mjs --wc --only store- --strict",
 		"test:mutations": "node --max-old-space-size=512 tools/mutate.mjs",
 		"test:proxy": "node --max-old-space-size=512 tools/run-tests.mjs --only proxy",
-		"test:proxy:mutations": "node --max-old-space-size=512 cookieless-analytics-for-woocommerce/tests/unit/Proxy/mutate-proxy.mjs",
-		"test:proxy:engine": "node --max-old-space-size=512 cookieless-analytics-for-woocommerce/tests/unit/Proxy/engine-conformance.mjs",
+		"test:proxy:mutations": "node --max-old-space-size=512 infinitnet-cookieless-analytics/tests/unit/Proxy/mutate-proxy.mjs",
+		"test:proxy:engine": "node --max-old-space-size=512 infinitnet-cookieless-analytics/tests/unit/Proxy/engine-conformance.mjs",
 		"test:serve": "node --max-old-space-size=512 tools/run-tests.mjs --wc --serve",
 		"test:plugin-check": "node --max-old-space-size=512 tools/plugin-check.mjs",
 		"wporg:assets": "node --max-old-space-size=512 tools/wporg-assets/render.mjs",

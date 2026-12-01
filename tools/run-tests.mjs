@@ -3,7 +3,7 @@
 //
 // Usage: node tools/run-tests.mjs [--playground] [--e2e] [--wc [version]] [--strict] [--keep]
 //                                 [--php 8.5] [--wp 7.1.5] [--only <file substring[,substring]>] [--grep <regex>]
-//   (default)     both groups: cookieless-analytics-for-woocommerce/tests/playground/*.test.mjs and tests-e2e/*.e2e.mjs
+//   (default)     both groups: infinitnet-cookieless-analytics/tests/playground/*.test.mjs and tests-e2e/*.e2e.mjs
 //   --wc          install WooCommerce from the local ZIP cache (default: none, the front end and admin suites
 //                 do not need it)
 //   --strict      pending tests fail (use once lanes A and B are merged)
@@ -29,7 +29,7 @@ import { themeDir } from "./lib/themes.mjs";
 import { createMockEngine } from "./mock-engine/mock-engine.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, fallback) => {

@@ -12,7 +12,7 @@ export const STRICT = process.env.CAWP_STRICT === "1";
 export const OUT = process.env.CAWP_OUT ?? "";
 export const SHORTCODE = "cookieless_analytics_optout";
 export const FORBIDDEN_PUBLIC_WORDS = ["analytics", "track", "tracker", "tracking", "pixel", "telemetry", "collect", "stats", "beacon"];
-export const PLUGIN_DIR_PATH = "/wp-content/plugins/cookieless-analytics-for-woocommerce/";
+export const PLUGIN_DIR_PATH = "/wp-content/plugins/infinitnet-cookieless-analytics/";
 export const PENDING_LANE_A = "needs lane A (milestone 3: src/Frontend/, assets/blocks/), not merged yet";
 export const PENDING_LANE_B = "needs lane B (milestone 4: src/Admin/, assets/admin/), not merged yet";
 export const ADMIN = { user: "admin", pass: "password" };

@@ -7,7 +7,7 @@
 // Allowed: the trademarks warning for "wp" in the slug. The wordpress.org rules forbid only a leading "wp-", and Plugin
 // Check reports any "wp" in a slug as a warning that its own source calls allowed.
 //
-// Usage: node tools/plugin-check.mjs [--zip dist/cookieless-analytics-for-woocommerce.zip] [--wp 7.1.5] [--php 8.5]
+// Usage: node tools/plugin-check.mjs [--zip dist/infinitnet-cookieless-analytics.zip] [--wp 7.1.5] [--php 8.5]
 //                                    [--plugin-check 2.2.0] [--out <dir>]
 // One Playground at a time; at least 1.5 GB free disk; the temporary site directory is deleted on exit.
 import { spawnSync } from "node:child_process";
@@ -19,7 +19,7 @@ import { cached } from "../scripts/lib/zip-cache.mjs";
 import { assertDisk } from "./lib/host.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const args = process.argv.slice(2);
 const opt = (n, d) => {
 	const i = args.indexOf(n);

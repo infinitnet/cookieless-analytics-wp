@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cawp/opt-out",
+	"version": "1.0.0",
+	"title": "Visit counting opt-out",
+	"category": "widgets",
+	"icon": "hidden",
+	"description": "A button that lets visitors stop and resume the counting of their visits.",
+	"keywords": [ "privacy", "opt-out", "consent" ],
+	"textdomain": "infinitnet-cookieless-analytics",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"labelOut": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false,
+			"link": false,
+			"__experimentalSkipSerialization": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalSkipSerialization": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalSkipSerialization": [ "padding" ]
+		}
+	},
+	"editorScript": "cawp-optout-editor"
+}

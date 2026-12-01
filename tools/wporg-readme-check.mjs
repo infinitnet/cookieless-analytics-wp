@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates cookieless-analytics-for-woocommerce/readme.txt with the wordpress.org readme parser and validator (the classes the
+// Validates infinitnet-cookieless-analytics/readme.txt with the wordpress.org readme parser and validator (the classes the
 // wordpress.org readme validator page runs), fetched from the wordpress.org meta repository at a pinned commit into
 // .playground/cache/, and run in WordPress Playground (Node, WebAssembly, no Docker). Each Contributors name is
 // checked on profiles.wordpress.org first. Also checks the readme against the plugin header: Requires at least,
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { assertDisk } from "./lib/host.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SLUG = "cookieless-analytics-for-woocommerce";
+const SLUG = "infinitnet-cookieless-analytics";
 const COMMIT = "3b2b38e90f8c57311a46d64024fab80b018e42f6";
 const META = `https://raw.githubusercontent.com/WordPress/wordpress.org/${COMMIT}/wordpress.org/public_html/wp-content/plugins/plugin-directory`;
 const MARKDOWN = "https://github.com/michelf/php-markdown/archive/refs/tags/1.9.1.zip";

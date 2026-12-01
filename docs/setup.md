@@ -1,6 +1,6 @@
 # Setup guide
 
-Cookieless Analytics for WooCommerce connects a WordPress site, and its WooCommerce shop when one is active, to a Cookieless Analytics install that you run (the engine). The plugin keeps no reports and no analytics data in WordPress. Everything it counts is stored by the engine.
+Infinitnet Cookieless Analytics for WooCommerce connects a WordPress site, and its WooCommerce shop when one is active, to a Cookieless Analytics install that you run (the engine). The plugin keeps no reports and no analytics data in WordPress. Everything it counts is stored by the engine.
 
 ## 1. Requirements
 
@@ -69,7 +69,7 @@ The connection result, the state of each secret, where the tag loads from and wh
 
 - **Send test**: sends one event with the reserved name `_cawp_test` to the keyed endpoint. The engine rejects it without storing anything, which proves the API key, its scope and the site. A pass resumes a paused queue. Test connection runs it too while the queue is paused and the API key step passed, and a paused queue repeats it on its own (section 7).
 - **Retry failed**: puts failed entries back in the queue.
-- **Debug log**: writes to the WooCommerce log, source `cookieless-analytics-for-woocommerce`. Keys, session ids, order references and visitor addresses are never logged.
+- **Debug log**: writes to the WooCommerce log, source `infinitnet-cookieless-analytics`. Keys, session ids, order references and visitor addresses are never logged.
 
 ## 4. Engine settings that matter for a shop
 
@@ -110,7 +110,7 @@ When any condition fails, the tag loads directly from the engine, and the Status
 
 The tag has no `integrity` attribute. The engine changes its script when its settings change, and a page cache holding an old hash would then make browsers refuse the new script, which would stop counting without any visible error. The protection instead is the hash checked copy above: WordPress serves only the exact bytes it fetched from the configured engine origin.
 
-**The events.** WordPress takes only `POST` (and the `OPTIONS` preflight) on the event path; a `GET` is left to WordPress. A post is forwarded only when its `Origin`, when sent, is the site's own origin, `Sec-Fetch-Site`, when sent, is `same-origin`, the body is at most 8,192 bytes of JSON with `v: 1`, a type `t` of `pv`, `en` or `ev`, and the site's own key `k`, and the request has a visitor user agent and a visitor address. Anything else is answered with 204 and not forwarded. The body goes unchanged to the engine origin plus the event path, with TLS verification, no redirects and a 3 second timeout. The headers are built from scratch: `Content-Type: text/plain`, `Origin: https://<home host>` (with the port when it is not 80 or 443), `X-EC-Proxy-Key` with the proxy secret, `X-EC-Client-IP` with the visitor's address, `X-EC-Country` when a trusted country header is set, and the visitor's `User-Agent`, `Accept-Language`, `Sec-GPC`, `DNT`, `Sec-CH-UA-Mobile` and `Sec-CH-UA-Platform` verbatim. Cookies, `Authorization`, `Referer`, `X-Forwarded-*` and `X-Api-Key` are never forwarded, and no answer of the proxy sets a cookie. Page views and events are forwarded before the answer; engagement updates are answered first and forwarded after the response is sent.
+**The events.** WordPress takes only `POST` (and the `OPTIONS` preflight) on the event path; a `GET` is left to WordPress. A post is forwarded only when its `Origin`, when sent, is the site's own origin, `Sec-Fetch-Site`, when sent, is `same-origin`, the body is at most 8,192 bytes of JSON with `v: 1`, a type `t` of `pv`, `en` or `ev`, and the site's own key `k`, and the request has a visitor user agent and a visitor address. Anything else is answered with 204 and not forwarded. The plugin checks every field of the body against the engine's own rules and sends a new body made of the checked fields only (unknown fields and revenue fields are dropped; a post with an invalid field is answered with 204 and not forwarded) to the engine origin plus the event path, with TLS verification, no redirects and a 3 second timeout. The headers are built from scratch: `Content-Type: text/plain`, `Origin: https://<home host>` (with the port when it is not 80 or 443), `X-EC-Proxy-Key` with the proxy secret, `X-EC-Client-IP` with the visitor's address, `X-EC-Country` when a trusted country header is set, and the visitor's `User-Agent`, `Accept-Language`, `Sec-GPC`, `DNT`, `Sec-CH-UA-Mobile` and `Sec-CH-UA-Platform` verbatim. Cookies, `Authorization`, `Referer`, `X-Forwarded-*` and `X-Api-Key` are never forwarded, and no answer of the proxy sets a cookie. Page views and events are forwarded before the answer; engagement updates are answered first and forwarded after the response is sent.
 
 The `Origin` host must be registered for the site in the engine (Definitions, Sites). The engine drops a post from an unregistered host with the same 204 as a stored one (`origin_rejected` on its Data page), so the plugin cannot see this.
 
