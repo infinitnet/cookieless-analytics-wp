@@ -201,10 +201,17 @@ final class WcShop implements Shop {
 	 * @return string
 	 */
 	public function sync_url(): string {
+		$nonce = wp_create_nonce( SyncEndpoint::ACTION );
 		if ( class_exists( 'WC_AJAX' ) ) {
-			return (string) \WC_AJAX::get_endpoint( SyncEndpoint::ACTION );
+			return (string) add_query_arg( SyncEndpoint::NONCE_FIELD, $nonce, \WC_AJAX::get_endpoint( SyncEndpoint::ACTION ) );
 		}
-		return (string) add_query_arg( 'wc-ajax', SyncEndpoint::ACTION, home_url( '/', 'relative' ) );
+		return (string) add_query_arg(
+			array(
+				'wc-ajax'                 => SyncEndpoint::ACTION,
+				SyncEndpoint::NONCE_FIELD => $nonce,
+			),
+			home_url( '/', 'relative' )
+		);
 	}
 
 	/**

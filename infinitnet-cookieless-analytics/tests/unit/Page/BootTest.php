@@ -458,12 +458,31 @@ final class BootTest extends TestCase {
 		PageStub::$filters = array();
 		$_SERVER['REQUEST_METHOD'] = 'POST';
 		$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140.0';
-		unset( $_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_SEC_FETCH_SITE'] );
+		$_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+		unset( $_SERVER['HTTP_ORIGIN'] );
+		$_GET['_wpnonce'] = 'valid-cawp_sync';
 		$this->expectOutputString( '{}' );
 		$this->boot->sync();
 		self::assertSame( 1, $this->session->commits, 'the visitor record is stored right away' );
 		self::assertSame( array( self::NOW, 1 ), $this->session->stored['cawp_rl'] );
-		unset( $_SERVER['REQUEST_METHOD'], $_SERVER['HTTP_USER_AGENT'] );
+		unset( $_SERVER['REQUEST_METHOD'], $_SERVER['HTTP_USER_AGENT'], $_SERVER['HTTP_SEC_FETCH_SITE'], $_GET['_wpnonce'] );
+	}
+
+	public function test_sync_without_a_valid_nonce_writes_nothing(): void {
+		$_SERVER['REQUEST_METHOD']      = 'POST';
+		$_SERVER['HTTP_USER_AGENT']     = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140.0';
+		$_SERVER['HTTP_SEC_FETCH_SITE'] = 'same-origin';
+		foreach ( array( null, 'wrong', 'valid-other_action' ) as $nonce ) {
+			unset( $_GET['_wpnonce'] );
+			if ( null !== $nonce ) {
+				$_GET['_wpnonce'] = $nonce;
+			}
+			ob_start();
+			$this->boot->sync();
+			self::assertSame( '{}', ob_get_clean() );
+			self::assertSame( 0, $this->session->commits, 'nothing is stored for ' . var_export( $nonce, true ) );
+		}
+		unset( $_SERVER['REQUEST_METHOD'], $_SERVER['HTTP_USER_AGENT'], $_SERVER['HTTP_SEC_FETCH_SITE'], $_GET['_wpnonce'] );
 	}
 
 	public function test_sync_of_an_excluded_viewer_writes_nothing(): void {

@@ -1,7 +1,7 @@
 // A shopper over plain HTTP: a cookie jar and the WooCommerce requests a browser makes (classic AJAX, form posts,
 // Store API, classic and block checkout, the plugin's sync call). The store suites use it where a real browser adds
 // nothing but time; the browser suites in tests-e2e/ cover the same flows with Chrome.
-import { WP } from "./site.mjs";
+import { TOKEN, WP } from "./site.mjs";
 
 export const DESKTOP_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36";
 export const STORE_API = "/wp-json/wc/store/v1";
@@ -257,14 +257,36 @@ export class Shopper {
 	}
 
 	/**
-	 * The plugin's sync call: `POST /?wc-ajax=cawp_sync`, `text/plain`, same origin by default.
+	 * A nonce of an action for this shopper (the logged in user, or the visitor), from the test endpoint. The page
+	 * prints the sync nonce in the endpoint URL; asking the endpoint avoids a page load, which would hand out the
+	 * waiting cart events.
+	 *
+	 * @param {string} action
+	 */
+	async nonce(action) {
+		// A nonce lives for hours and depends on the logged in user only; one request per user and action is enough,
+		// so a loop of calls is not slowed down by it.
+		const who = (this.cookie().match(/wordpress_logged_in[^=]*=[^;]*/) ?? [""])[0];
+		this.nonces ??= new Map();
+		const key = `${action}|${who}`;
+		if (!this.nonces.has(key)) {
+			const r = await this.req("/?cawp_test=fixture&name=nonce", { method: "POST", body: JSON.stringify({ action }), headers: { "x-cawp-test": TOKEN } });
+			this.nonces.set(key, JSON.parse(r.text).nonce);
+		}
+		return this.nonces.get(key);
+	}
+
+	/**
+	 * The plugin's sync call: `POST /?wc-ajax=cawp_sync&_wpnonce=...`, `text/plain`, same origin by default.
 	 *
 	 * @param {object|string} body `{s: sid}` or `{o: 1}`, or a raw string
 	 * @param {object} [o]
 	 * @param {object} [o.headers] extra or replacing headers (`origin`, `sec-fetch-site`, `user-agent`, `sec-gpc`)
+	 * @param {string|null} [o.nonce] replaces the nonce; `null` sends none
 	 */
-	async sync(body, { headers = {} } = {}) {
-		const r = await this.req("/?wc-ajax=cawp_sync", {
+	async sync(body, { headers = {}, nonce } = {}) {
+		const n = nonce === undefined ? await this.nonce("cawp_sync") : nonce;
+		const r = await this.req(`/?wc-ajax=cawp_sync${n === null ? "" : `&_wpnonce=${encodeURIComponent(n)}`}`, {
 			method: "POST",
 			body: typeof body === "string" ? body : JSON.stringify(body),
 			headers: { "content-type": "text/plain;charset=UTF-8", origin: new URL(WP).origin, "sec-fetch-site": "same-origin", ...headers },

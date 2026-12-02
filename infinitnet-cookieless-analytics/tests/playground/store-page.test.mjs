@@ -292,6 +292,23 @@ describe("sync endpoint guards", { skip: noWc ? `PENDING: ${noWc}` : false }, ()
 		});
 	}
 
+	for (const [label, nonce] of [
+		["no nonce", null],
+		["a wrong nonce", "0123456789"],
+		["a nonce of another action", "other"],
+	]) {
+		test(`${label}: no events handed out and nothing written`, async (t) => {
+			if (await needs(t, "sync", "cart")) return;
+			const sh = await withCart();
+			const n = nonce === "other" ? await sh.nonce("cawp_other_action") : nonce;
+			const r = await sh.sync({ s: "abcdefghij0123456789" }, { nonce: n });
+			assert.equal(r.status, 200);
+			assert.deepEqual(r.data, {}, `refused: ${r.text.slice(0, 200)}`);
+			const ok = await sh.sync({ s: "abcdefghij0123456789" });
+			assert.equal(only(syncEvents(ok.data), "add_to_cart").length, 1, "the events stay queued for the real page");
+		});
+	}
+
 	test("body over 1 KB and malformed session ids are refused", async (t) => {
 		if (await needs(t, "sync", "cart")) return;
 		const sh = await withCart();

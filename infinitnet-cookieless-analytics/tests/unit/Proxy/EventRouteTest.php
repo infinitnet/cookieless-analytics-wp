@@ -177,6 +177,13 @@ final class EventRouteTest extends ProxyTestCase {
 			'path with a scheme'  => array( 'pv', array( 'u' => 'https://evil.example.com/' ) ),
 			'protocol relative'   => array( 'pv', array( 'u' => '//evil.example.com/' ) ),
 			'control in the path' => array( 'pv', array( 'u' => "/a\r\nb" ) ),
+			'markup in the path'  => array( 'pv', array( 'u' => '/a<script>alert(1)</script>' ) ),
+			'quote in the path'   => array( 'pv', array( 'u' => '/a"onmouseover="x' ) ),
+			'space in the path'   => array( 'pv', array( 'u' => '/a b' ) ),
+			'bad percent escape'  => array( 'pv', array( 'u' => '/a%zz' ) ),
+			'backslash in path'   => array( 'pv', array( 'u' => '/a\\b' ) ),
+			'markup in referrer'  => array( 'pv', array( 'r' => 'https://www.example.com/a<b>' ) ),
+			'markup in event url' => array( 'ev', array( 'name' => 'x', 'u' => '/<img src=x>' ) ),
 			'bad referrer'        => array( 'pv', array( 'r' => 'javascript:alert(1)' ) ),
 			'ftp referrer'        => array( 'pv', array( 'r' => 'ftp://files.example.com/a' ) ),
 			'width out of range'  => array( 'pv', array( 'w' => 100001 ) ),
@@ -198,6 +205,14 @@ final class EventRouteTest extends ProxyTestCase {
 		$response = $this->post( self::request( array(), self::body( $type, $extra ) ) );
 		self::assertSame( EventRoute::INVALID_BODY, $response->outcome );
 		self::assertSame( array(), $this->transport->requests );
+	}
+
+	public function test_encoded_paths_with_queries_still_pass(): void {
+		$this->transport->answers[] = self::ok204();
+		$path                       = '/shop/caf%C3%A9-(2)/?a=1&b=x%20y&c=a+b';
+		$this->post( self::request( array(), self::body( 'pv', array( 'u' => $path, 'r' => 'https://www.example.com/a?b=c' ) ) ) );
+		$sent = json_decode( $this->transport->requests[0]['args']['body'], true );
+		self::assertSame( $path, $sent['u'] );
 	}
 
 	public function test_visitor_headers_of_another_form_are_not_forwarded(): void {

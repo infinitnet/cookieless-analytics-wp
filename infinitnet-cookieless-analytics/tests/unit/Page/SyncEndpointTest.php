@@ -49,7 +49,7 @@ final class SyncEndpointTest extends TestCase {
 
 	private function call( SyncRequest $request, bool $allowed = true, ?ArraySession $session = null ): array {
 		$session = $session ?? $this->session;
-		return SyncEndpoint::handle( $request, $session, $session === $this->session ? $this->queue : new SessionQueue( $session ), $allowed, self::SITE, self::NOW );
+		return SyncEndpoint::handle( $request, $session, $session === $this->session ? $this->queue : new SessionQueue( $session ), $allowed, self::SITE, self::NOW, true );
 	}
 
 	private function record(): Attribution {
@@ -181,8 +181,25 @@ final class SyncEndpointTest extends TestCase {
 		self::assertSame( array(), $this->session->data );
 	}
 
-	public function test_missing_origin_and_fetch_metadata_are_accepted(): void {
+	public function test_a_call_without_a_valid_nonce_writes_nothing(): void {
+		$result = SyncEndpoint::handle( self::request( '{"s":"' . self::SID . '"}' ), $this->session, $this->queue, true, self::SITE, self::NOW, false );
+		self::assertSame( array( 'body' => array(), 'write' => false ), $result );
+		self::assertSame( array(), $this->session->data );
+	}
+
+	public function test_a_call_with_neither_origin_nor_fetch_metadata_is_refused(): void {
 		$result = $this->call( self::request( '{"s":"' . self::SID . '"}', array( 'origin' => null, 'site' => null ) ) );
+		self::assertFalse( $result['write'] );
+		self::assertSame( array(), $this->session->data );
+	}
+
+	public function test_origin_alone_or_fetch_metadata_alone_is_accepted(): void {
+		self::assertTrue( $this->call( self::request( '{}', array( 'origin' => null ) ) )['write'], 'Sec-Fetch-Site alone' );
+		self::assertTrue( $this->call( self::request( '{}', array( 'site' => null ) ) )['write'], 'Origin alone' );
+	}
+
+	public function test_missing_origin_and_fetch_metadata_are_accepted(): void {
+		$result = $this->call( self::request( '{"s":"' . self::SID . '"}', array( 'origin' => null, 'site' => 'same-origin' ) ) );
 		self::assertTrue( $result['write'] );
 		$result = $this->call( self::request( '{"s":"' . self::SID . '"}', array( 'origin' => 'HTTPS://Shop.Example.com:443', 'site' => 'Same-Origin' ) ) );
 		self::assertTrue( $result['write'], 'the origin is compared after normalizing' );
@@ -192,7 +209,7 @@ final class SyncEndpointTest extends TestCase {
 		$none = new ArraySession( false );
 		self::assertFalse( $this->call( self::request( '{"s":"' . self::SID . '"}' ), true, $none )['write'] );
 		self::assertSame( array(), $none->data, 'no session is started' );
-		self::assertFalse( SyncEndpoint::handle( self::request( '{}' ), null, null, true, self::SITE, self::NOW )['write'] );
+		self::assertFalse( SyncEndpoint::handle( self::request( '{}' ), null, null, true, self::SITE, self::NOW, true )['write'] );
 	}
 
 	public function test_viewer_not_counted_gets_nothing(): void {
@@ -201,7 +218,7 @@ final class SyncEndpointTest extends TestCase {
 	}
 
 	public function test_empty_site_origin_refuses_a_request_with_origin(): void {
-		$result = SyncEndpoint::handle( self::request( '{}' ), $this->session, $this->queue, true, '', self::NOW );
+		$result = SyncEndpoint::handle( self::request( '{}' ), $this->session, $this->queue, true, '', self::NOW, true );
 		self::assertFalse( $result['write'] );
 	}
 

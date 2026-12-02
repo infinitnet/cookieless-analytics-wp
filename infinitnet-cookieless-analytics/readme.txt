@@ -104,7 +104,7 @@ No. Purchases, refunds and cancellations are sent by the WordPress server, so a 
 
 = Does it work with page caches and script optimizers? =
 
-The tag carries `data-no-optimize="1"`, `data-no-minify="1"` and `data-cfasync="false"`, and the site key is in the script URL, so a tool that rebuilds script tags keeps it. Product and list pages hold no visitor data and can be cached. Pages that carry a visitor's cart events send no-cache headers and define DONOTCACHEPAGE. An optimizer that holds every script until the first interaction, ignoring those attributes, delays counting until that interaction.
+The tag carries `data-no-optimize="1"`, `data-no-minify="1"` and `data-cfasync="false"`, and the site key is in the script URL, so a tool that rebuilds script tags keeps it. Product and list pages hold no visitor data and can be cached. Pages that carry a visitor's cart events send no-cache headers and define DONOTCACHEPAGE. An optimizer that holds every script until the first interaction, ignoring those attributes, delays counting until that interaction. The store code's call back to WordPress carries a WordPress nonce in its URL, valid for 12 to 24 hours; a cached page older than that gets an empty answer from the plugin until the cache refreshes, and the waiting cart events are sent from the next fresh page.
 
 = What happens on uninstall? =
 

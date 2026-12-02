@@ -33,6 +33,7 @@ const MUTATIONS = [
 	M("allowlist-slashed-values", "headers reach the engine verbatim: WordPress's slashes on $_SERVER are removed", "ProxyRequest.php", "( $slashed ? stripslashes( $value ) : $value )", "$value"),
 	M("allowlist-header-forms", "a visitor header of another form than the engine reads is not forwarded", "EventRoute.php", "return isset( $forms[ $name ] ) && 1 === preg_match( $forms[ $name ], $value ) ? $value : '';", "return $value;"),
 	M("body-forwarded-raw", "the browser body is rebuilt from checked fields, never forwarded as received", "EventRoute.php", "$body = EventBody::clean( $body, $this->config->site_key );", "$body = $body;"),
+	M("body-path-charset", "a path with markup characters is rejected, not forwarded", "EventBody.php", "if ( 1 !== preg_match( '/^[A-Za-z0-9\\-._~!$&()*+,;=:@\\/?%]+$/D', $value ) ) {", "if ( false ) {"),
 	M("body-referrer-scheme", "a referrer that is not an http or https URL is rejected", "EventBody.php", "&& 1 === preg_match( '#^https?://#i', $value )", "&& true"),
 	M("allowlist-no-visitor-agent", "the visitor's user agent is forwarded (the WordPress one is a bot)", "EventRoute.php", "'user-agent'          => $agent,", ""),
 	M("allowlist-country-untrusted", "the country header is read only from a trusted proxy", "EventRoute.php", "if ( $trusted && '' !== $this->config->country_header ) {", "if ( '' !== $this->config->country_header ) {"),

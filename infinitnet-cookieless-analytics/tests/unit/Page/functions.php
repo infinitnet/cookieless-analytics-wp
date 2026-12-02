@@ -26,6 +26,18 @@ function apply_filters( string $name, mixed $value, mixed ...$args ): mixed {
 	return $value;
 }
 
+function wp_verify_nonce( string $nonce, string $action ): int|false {
+	return 'valid-' . $action === $nonce ? 1 : false;
+}
+
+function sanitize_text_field( string $value ): string {
+	return trim( strip_tags( $value ) );
+}
+
+function wp_unslash( mixed $value ): mixed {
+	return is_string( $value ) ? stripslashes( $value ) : $value;
+}
+
 function home_url( string $path = '', ?string $scheme = null ): string {
 	return 'https://shop.example.com' . $path;
 }

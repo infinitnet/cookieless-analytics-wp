@@ -84,7 +84,7 @@ final class SessionHandoverTest extends TestCase {
 
 	private function sync( string $body, bool $gpc = false, bool $dnt = false, int $now = self::NOW ): void {
 		$store  = $this->store( $now );
-		$result = SyncEndpoint::handle( new SyncRequest( 'POST', $body, self::SITE, 'same-origin', self::UA, $gpc, $dnt ), $store, new SessionQueue( $store ), true, self::SITE, $now );
+		$result = SyncEndpoint::handle( new SyncRequest( 'POST', $body, self::SITE, 'same-origin', self::UA, $gpc, $dnt ), $store, new SessionQueue( $store ), true, self::SITE, $now, true );
 		self::assertTrue( $result['write'] );
 		$store->commit();
 	}

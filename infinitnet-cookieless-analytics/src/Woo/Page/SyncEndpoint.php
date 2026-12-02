@@ -27,16 +27,22 @@ use Infinitnet\CookielessAnalyticsWP\Frontend\ScriptTag;
  * until the page acknowledges it, so a page that navigates away while the answer is on its way loses nothing: the
  * next page or the next call hands it out again, and the page skips ids it already sent.
  *
- * Nothing is written and `{}` is the answer when any check fails: method other than POST, body over 1 KB,
- * `Origin` present and not the site's own origin, `Sec-Fetch-Site` present and not `same-origin`, an empty or bot
- * user agent, no existing WooCommerce session, a viewer whose visits are not counted, or more than 30 calls per
- * minute in this session (counted in the visitor record). No nonce: cached pages cannot carry a fresh one, and
- * the origin checks stop another site from binding its own session id to a shopper.
+ * Nothing is written and `{}` is the answer when any check fails: an invalid or missing nonce (the endpoint URL
+ * the page prints carries it), a method other than POST, a body over 1 KB, neither `Origin` nor `Sec-Fetch-Site`
+ * sent, `Origin` present and not the site's own origin, `Sec-Fetch-Site` present and not `same-origin`, an empty
+ * or bot user agent, no existing WooCommerce session, a viewer whose visits are not counted, or more than 30
+ * calls per minute in this session (counted in the visitor record). The nonce is the same for every logged out
+ * visitor, so it only proves that the call comes from a page this site printed; the origin checks stop another
+ * site from binding its own session id to a shopper, and nothing the call can do reaches beyond the caller's
+ * own session, so it needs no capability.
  */
 final class SyncEndpoint {
 
 	/** The `wc-ajax` action. */
 	public const ACTION = 'cawp_sync';
+
+	/** Query field that carries the nonce. */
+	public const NONCE_FIELD = '_wpnonce';
 
 	/** Record key of the call counter: `[window start, calls]`. */
 	public const RATE_KEY = 'cawp_rl';
@@ -58,14 +64,19 @@ final class SyncEndpoint {
 	 * @param bool              $allowed     Whether visits of this viewer are counted and the plugin is configured.
 	 * @param string            $site_origin The site's own origin.
 	 * @param int               $now         Current time.
+	 * @param bool              $nonce_ok    Whether the call carries a valid nonce of the action.
 	 * @return array{body: array<string, mixed>, write: bool} Answer and whether the session was changed.
 	 */
-	public static function handle( SyncRequest $request, ?SessionStore $session, ?SessionQueue $queue, bool $allowed, string $site_origin, int $now ): array {
+	public static function handle( SyncRequest $request, ?SessionStore $session, ?SessionQueue $queue, bool $allowed, string $site_origin, int $now, bool $nonce_ok = false ): array {
 		$none = array(
 			'body'  => array(),
 			'write' => false,
 		);
-		if ( 'POST' !== $request->method || strlen( $request->body ) > Limits::SYNC_BODY_MAX ) {
+		if ( ! $nonce_ok || 'POST' !== $request->method || strlen( $request->body ) > Limits::SYNC_BODY_MAX ) {
+			return $none;
+		}
+		// A browser sends `Origin` or `Sec-Fetch-Site` with every post of the page; a call with neither is refused.
+		if ( null === $request->origin && null === $request->fetch_site ) {
 			return $none;
 		}
 		if ( null !== $request->origin && ( '' === $site_origin || ScriptTag::origin_of( $request->origin ) !== $site_origin ) ) {
@@ -184,10 +195,12 @@ final class SyncEndpoint {
 	 * @param int      $now     Current time.
 	 */
 	public static function serve( \Closure $session, \Closure $queue, \Closure $allowed, int $now ): void {
-		$body    = (string) file_get_contents( 'php://input', false, null, 0, Limits::SYNC_BODY_MAX + 1 );
-		$request = SyncRequest::from_server( $_SERVER, $body ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is checked against a fixed pattern or compared, never output.
-		$store   = $session();
-		$result  = self::handle( $request, $store, null === $store ? null : $queue( $store ), true === $allowed(), ScriptTag::origin_of( (string) home_url( '/' ) ), $now );
+		$nonce    = isset( $_GET[ self::NONCE_FIELD ] ) && is_string( $_GET[ self::NONCE_FIELD ] ) ? sanitize_text_field( wp_unslash( $_GET[ self::NONCE_FIELD ] ) ) : '';
+		$nonce_ok = '' !== $nonce && false !== wp_verify_nonce( $nonce, self::ACTION );
+		$body     = $nonce_ok ? (string) file_get_contents( 'php://input', false, null, 0, Limits::SYNC_BODY_MAX + 1 ) : '';
+		$request  = SyncRequest::from_server( $_SERVER, $body ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is checked against a fixed pattern or compared, never output
+		$store    = $nonce_ok ? $session() : null;
+		$result   = self::handle( $request, $store, null === $store ? null : $queue( $store ), true === $allowed(), ScriptTag::origin_of( (string) home_url( '/' ) ), $now, $nonce_ok );
 		if ( $result['write'] && null !== $store ) {
 			$store->commit();
 		}

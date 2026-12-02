@@ -253,8 +253,10 @@ final class EventBody {
 	}
 
 	/**
-	 * Whether a value is a path of this site with an optional query: it starts with one slash and has no control
-	 * characters.
+	 * Whether a value is a path of this site with an optional query. Browsers send `location.pathname` and
+	 * `location.search`, which are percent-encoded, so only URL characters are accepted: letters, digits and
+	 * `-._~!$&()*+,;=:@/?%`, with every `%` followed by two hexadecimal digits. Markup characters, quotes, spaces
+	 * and backslashes are never part of such a value, so a path that holds one is rejected, not repaired.
 	 *
 	 * @param mixed $value Value.
 	 * @return bool
@@ -264,11 +266,11 @@ final class EventBody {
 			&& str_starts_with( $value, '/' )
 			&& ! str_starts_with( $value, '//' )
 			&& strlen( $value ) <= self::MAX_URL
-			&& 1 !== preg_match( '/[\x00-\x1f\x7f]/', $value );
+			&& self::is_url_text( $value );
 	}
 
 	/**
-	 * Whether a value is an empty referrer or an absolute http or https URL.
+	 * Whether a value is an empty referrer or an absolute http or https URL made of URL characters only.
 	 *
 	 * @param mixed $value Value.
 	 * @return bool
@@ -279,9 +281,26 @@ final class EventBody {
 		}
 		return is_string( $value )
 			&& strlen( $value ) <= self::MAX_URL
-			&& 1 !== preg_match( '/[\x00-\x1f\x7f]/', $value )
 			&& 1 === preg_match( '#^https?://#i', $value )
-			&& false !== filter_var( $value, FILTER_VALIDATE_URL );
+			&& false !== filter_var( $value, FILTER_VALIDATE_URL )
+			&& self::is_url_text( $value );
+	}
+
+	/**
+	 * Whether a text holds URL characters only (RFC 3986 without `#`, `[`, `]` and `'`), valid percent escapes, and
+	 * is not changed by sanitize_text_field() (which strips tags and control characters).
+	 *
+	 * @param string $value Text.
+	 * @return bool
+	 */
+	private static function is_url_text( string $value ): bool {
+		if ( 1 !== preg_match( '/^[A-Za-z0-9\-._~!$&()*+,;=:@\/?%]+$/D', $value ) ) {
+			return false;
+		}
+		if ( preg_match_all( '/%/', $value ) !== preg_match_all( '/%[0-9A-Fa-f]{2}/', $value ) ) {
+			return false;
+		}
+		return ! function_exists( 'sanitize_text_field' ) || sanitize_text_field( $value ) === $value;
 	}
 
 	/**
