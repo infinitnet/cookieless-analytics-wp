@@ -1,0 +1,89 @@
+name: WordPress.org deploy
+
+# A pushed tag v<version> (or a manual run with that tag as input) copies the plugin to the WordPress.org SVN repository: trunk,
+# tags/<version> and the listing images from .wordpress-org. It runs only when the tag equals the plugin version
+# (header, VERSION constant and readme Stable tag agree, plain x.y.z) and tags/<version> does not exist in SVN yet.
+# No tests run here: every check runs locally before the version bump.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to deploy, for example v1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SLUG: infinitnet-cookieless-analytics
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Read version and decide
+        id: version
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          version="$(python3 -I scripts/build-zip.py version)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$TAG" != "v${version}" ]; then
+            echo "::error::the tag '${TAG}' does not match the plugin version ${version}"
+            exit 1
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version ${version} is not a release version (x.y.z)"
+            exit 1
+          fi
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::error::set the repository secrets SVN_USERNAME and SVN_PASSWORD under Settings, Secrets and variables, Actions"
+            exit 1
+          fi
+          code="$(curl -s -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/${SLUG}/tags/${version}/")"
+          deploy=true
+          if [ "$code" = "200" ]; then
+            deploy=false
+            echo "tags/${version} exists in SVN already; nothing to deploy."
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+      - name: Build and verify ZIP
+        if: steps.version.outputs.deploy == 'true'
+        run: |
+          set -euo pipefail
+          python3 -I scripts/build-zip.py build --out dist
+          rm -rf "dist/${SLUG}"
+          unzip -q "dist/${SLUG}.zip" -d dist
+          test -f "dist/${SLUG}/${SLUG}.php"
+          test -f "dist/${SLUG}/readme.txt"
+
+      - name: Deploy to WordPress.org
+        if: steps.version.outputs.deploy == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: dist/${{ env.SLUG }}
+          ASSETS_DIR: .wordpress-org
