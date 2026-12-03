@@ -12,7 +12,7 @@ Cookieless analytics for WordPress and WooCommerce: sends page views, store funn
 
 == Description ==
 
-**[Cookieless Analytics](https://infinitnet.io/cookieless-analytics/)** is free, open source, self-hosted analytics that counts visits without cookies and without writing anything to the visitor's device. **The Infinitnet Cookieless Analytics plugin connects a WordPress site to your own [Cookieless Analytics](https://infinitnet.io/cookieless-analytics/) install** and adds what a WordPress or WooCommerce site needs: the page script, a visitor opt-out and, with WooCommerce, the store funnel and revenue.
+**[Cookieless Analytics](https://infinitnet.io/cookieless-analytics/)** is free, open source, self-hosted analytics that counts visits without cookies and without writing anything to the visitor's device. **The Infinitnet Cookieless Analytics plugin connects a WordPress site to your own Cookieless Analytics install** and adds what a WordPress or WooCommerce site needs: the page script, a visitor opt-out and, with WooCommerce, the store funnel and revenue.
 
 WordPress keeps no reports and no analytics data. Everything the plugin counts is stored by the engine, in your own database.
 
