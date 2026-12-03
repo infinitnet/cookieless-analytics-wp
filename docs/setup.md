@@ -14,7 +14,7 @@ Infinitnet Cookieless Analytics for WooCommerce connects a WordPress site, and i
 1. **Register the site.** Under Definitions, Sites, add the WordPress site with every host name it answers on. The apex host and `www` are two names (for example `example.com` and `www.example.com`). The engine creates the site's **client site key**: 20 lowercase letters and digits. It is public and appears in the page source.
 2. **Create an API key** under Definitions, API keys, with the scope `write:events` only, limited to this site. The key has the form `<8 characters>.<43 characters>`. The engine shows it once. The plugin never asks for a read scope.
 3. **Turn "Accept revenue from browsers" off** for this site. The plugin never sends revenue from the browser; orders come from the server only.
-4. **Only for the WordPress proxy (engine 1.4.0):** on the Sites tab, create the site's proxy secret. The engine shows it once.
+4. **Only for the edge rule or the WordPress proxy (engine 1.4.0):** on the Sites tab, create the site's proxy secret. The engine shows it once.
 
 Note the site's **site id** too. A client site sends its site id with orders. A host that is registered as **Linked to this site** leaves the site id empty, because the engine stores a linked host's data under the main site.
 
@@ -78,6 +78,8 @@ The connection result, the state of each secret, where the tag loads from and wh
 
 ## 5. Tag source
 
+Which one to choose, and how to set each one up, is in [script-loading.md](script-loading.md).
+
 ### 5.1 The engine (default)
 
 The tag loads the script from the engine origin, and the script posts its events there. No WordPress request is involved, so page caches do not affect counting. The plugin adds a `preconnect` hint for the engine origin.
@@ -86,9 +88,11 @@ A site with a content security policy needs the engine origin in `script-src` an
 
 ### 5.2 This site, through my edge rule
 
-The tag loads from the WordPress site's own origin; nothing else changes in the plugin. Before you choose it, route the script path and the event path (shown on the Script tab; by default `/_/e.js` and `/_/e`) at the root of the site's host to the engine, for example with a CDN route or a worker on the site's zone.
+The tag loads from the WordPress site's own origin (`https://example.com/_/e.js?k=<client site key>`) and the script posts to `https://example.com/_/e`; nothing else changes in the plugin. A rule in front of the site, for example a Cloudflare Worker on its zone, must answer both paths by passing them on to the engine. The two paths are shown on the Script tab (by default `/_/e.js` and `/_/e`).
 
-The engine tells visitors apart by the address it sees. The hop must therefore reach the engine with the visitor's address, not the address of the edge. To check: open the site on two devices on different networks (for example a phone on mobile data and a computer on another connection) and confirm in the engine's reports that they show as two visitors. If they merge, the hop hides the address; switch back to the engine as the tag source.
+The rule has to send the engine the visitor's address, not the address of the edge: it holds the site's proxy secret (engine 1.4.0 or newer, Sites tab, Proxy secret) and sends it in `X-EC-Proxy-Key` with the address in `X-EC-Client-IP`. Without that, everyone with the same browser, system and device class merges into one visitor. To check: open the site on two devices on different networks (for example a phone on mobile data and a computer on another connection) and confirm in the engine's reports that they show as two visitors. If they merge, switch back to the engine as the tag source.
+
+The step by step setup, a Worker you can copy, the headers the rule must send and a troubleshooting table are in [script-loading.md](script-loading.md#this-site-through-my-edge-rule).
 
 ### 5.3 This site, through WordPress (engine 1.4.0)
 

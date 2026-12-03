@@ -321,7 +321,25 @@ final class SettingsPage {
 				$this->render_secret( $key );
 				break;
 		}
-		printf( '<p class="description">%s</p>', esc_html( $texts[ $key ]['help'] ) );
+		printf( '<p class="description">%1$s%2$s</p>', esc_html( $texts[ $key ]['help'] ), wp_kses_post( $this->guide_link( SettingsSchema::docs()[ $key ] ?? '' ) ) );
+	}
+
+	/**
+	 * A link to a setup guide, opened in a new tab, or an empty string without a URL.
+	 *
+	 * @param string $url Absolute URL of the guide or of an anchor in it.
+	 * @return string HTML, escaped.
+	 */
+	private function guide_link( string $url ): string {
+		if ( '' === $url ) {
+			return '';
+		}
+		return sprintf(
+			' <a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+			esc_url( $url ),
+			esc_html__( 'Setup guide', 'infinitnet-cookieless-analytics' ),
+			esc_html__( '(opens in a new tab)', 'infinitnet-cookieless-analytics' )
+		);
 	}
 
 	/**
@@ -734,12 +752,13 @@ final class SettingsPage {
 		printf( '<fieldset id="%s">', esc_attr( $id ) );
 		foreach ( $choices as $choice => $label ) {
 			printf(
-				'<label class="cawp-choice"><input type="radio" name="%1$s" value="%2$s"%3$s data-cawp-source> %4$s</label><p class="description cawp-choice-note">%5$s</p>',
+				'<label class="cawp-choice"><input type="radio" name="%1$s" value="%2$s"%3$s data-cawp-source> %4$s</label><p class="description cawp-choice-note">%5$s%6$s</p>',
 				esc_attr( $name ),
 				esc_attr( $choice ),
 				checked( $value, $choice, false ),
 				esc_html( $label ),
-				esc_html( $notes[ $choice ] )
+				esc_html( $notes[ $choice ] ),
+				wp_kses_post( $this->guide_link( SettingsSchema::tag_source_docs()[ $choice ] ?? '' ) )
 			);
 		}
 		if ( $stranded ) {

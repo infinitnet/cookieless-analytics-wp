@@ -432,6 +432,46 @@ final class SettingsSchema {
 		);
 	}
 
+	/** Folder of the setup guides in the plugin's public repository. */
+	public const DOCS_BASE = 'https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/';
+
+	/** Product page of the engine, which holds the install steps. */
+	public const ENGINE_GUIDE = 'https://infinitnet.io/cookieless-analytics/';
+
+	/**
+	 * Setup guide link of a field: a guide file and the heading anchor in it. A field without a link is not listed.
+	 *
+	 * @return array<string, string> Field key to an absolute URL.
+	 */
+	public static function docs(): array {
+		$engine  = self::DOCS_BASE . 'setup.md#2-in-the-engine-admin';
+		$loading = self::DOCS_BASE . 'script-loading.md';
+		$address = $loading . '#the-visitors-address-behind-a-cdn';
+		return array(
+			'engine_url'           => self::ENGINE_GUIDE,
+			'site_key'             => $engine,
+			'site_id'              => $engine,
+			'api_key'              => $engine,
+			'tag_source'           => $loading . '#which-one-should-i-choose',
+			'proxy_secret'         => $loading . '#set-up-the-wordpress-proxy',
+			'proxy_ip_header'      => $address,
+			'proxy_trusted_ranges' => $address,
+			'proxy_country_header' => $address,
+		);
+	}
+
+	/**
+	 * Setup guide links of the tag source choices that need a setup.
+	 *
+	 * @return array<string, string> Choice to an absolute URL.
+	 */
+	public static function tag_source_docs(): array {
+		return array(
+			Options::TAG_EDGE  => self::DOCS_BASE . 'script-loading.md#set-up-the-edge-rule',
+			Options::TAG_PROXY => self::DOCS_BASE . 'script-loading.md#set-up-the-wordpress-proxy',
+		);
+	}
+
 	/**
 	 * Labels of the tag source choices.
 	 *

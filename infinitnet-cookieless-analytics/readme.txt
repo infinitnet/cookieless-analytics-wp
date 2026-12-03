@@ -4,7 +4,7 @@ Tags: cookieless analytics, analytics, privacy, woocommerce, self-hosted
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Cookieless analytics for WordPress and WooCommerce: sends page views, store funn
 
 == Description ==
 
-**Cookieless Analytics** is free, open source, self-hosted analytics that counts visits without cookies and without writing anything to the visitor's device. **The Infinitnet Cookieless Analytics plugin connects a WordPress site to your own Cookieless Analytics install** and adds what a WordPress or WooCommerce site needs: the page script, a visitor opt-out and, with WooCommerce, the store funnel and revenue.
+**[Cookieless Analytics](https://infinitnet.io/cookieless-analytics/)** is free, open source, self-hosted analytics that counts visits without cookies and without writing anything to the visitor's device. **The Infinitnet Cookieless Analytics plugin connects a WordPress site to your own [Cookieless Analytics](https://infinitnet.io/cookieless-analytics/) install** and adds what a WordPress or WooCommerce site needs: the page script, a visitor opt-out and, with WooCommerce, the store funnel and revenue.
 
 WordPress keeps no reports and no analytics data. Everything the plugin counts is stored by the engine, in your own database.
 
@@ -42,9 +42,18 @@ The settings page offers only what the engine exposes. Outbound links, downloads
 
 = Three Ways to Load the Page Script =
 
-* **From the engine:** the visitor's browser loads the script from the engine and posts to it directly. This is the default.
-* **From your own host:** through an edge rule that you set up.
-* **Through WordPress:** WordPress acts as a proxy (engine 1.4.0 or newer, root installs only).
+* **From the engine:** the visitor's browser loads the script from the engine and posts to it directly. This is the default and needs no setup.
+* **From your own domain through an edge rule:** a rule in front of your site, for example a Cloudflare Worker, answers `/_/e.js` and `/_/e` on your domain and passes them to the engine. The guide has a Worker you can copy: [set up the edge rule](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md#set-up-the-edge-rule).
+* **From your own domain through WordPress:** WordPress acts as the proxy (engine 1.4.0 or newer, sites at the domain root only): [set up the WordPress proxy](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md#set-up-the-wordpress-proxy).
+
+Not sure which one? Start with the engine. [Which one should I choose?](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md#which-one-should-i-choose)
+
+= Documentation =
+
+* [Setup guide](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/setup.md): every setting, tab by tab.
+* [Where the page script loads from](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md): the three tag sources, the edge rule with a Worker example, the WordPress proxy and troubleshooting.
+* [Compatibility](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/compatibility.md): what was tested.
+* [Cookieless Analytics install guide](https://github.com/infinitnet/cookieless-analytics): set up the engine first.
 
 = Requirements =
 
@@ -71,20 +80,25 @@ The settings page offers only what the engine exposes. Outbound links, downloads
 1. Set up Cookieless Analytics first: it is the engine that counts and stores everything. The [product page](https://infinitnet.io/cookieless-analytics/) and the [install guide on GitHub](https://github.com/infinitnet/cookieless-analytics) start with a one-click Cloudflare deploy or an npm install.
 2. In WordPress, open Plugins, Add New Plugin, search for "Infinitnet Cookieless Analytics", then install and activate it (on a network: per site or for the whole network).
 3. In the engine admin: register the site with every host name it answers on, create an API key with the scope write:events limited to that site, and turn "Accept revenue from browsers" off for that site.
-4. In WordPress, open Settings, Cookieless Analytics. Enter the engine URL, the client site key, the site id (empty for a linked host) and the API key, save, and run Test connection.
+4. In WordPress, open Settings, Cookieless Analytics. Enter the engine URL, the client site key, the site id (empty for a linked host) and the API key, save, and run Test connection. The [setup guide](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/setup.md) explains each field.
 5. With WooCommerce: run Send test on the Status tab.
 
-Each setting has a help text on the settings page, and the Status tab shows the state of the order queue.
+Each setting has a help text and a link to its guide on the settings page, and the Status tab shows the state of the order queue. To load the script from your own domain, see [where the page script loads from](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md).
 
 == External services ==
-This plugin connects the site to one external service: the Cookieless Analytics install (the engine) whose address the site owner enters on the settings page. The engine is software that the site owner runs, for example on their own Cloudflare account; it is not operated by the plugin author, and the plugin calls no other host. Nothing is sent before the engine URL and the site key are saved.
 
-* **Page script:** on every front end page that prints the tag, the visitor's browser loads the engine's page script and sends page views and page events to the engine (directly, through an edge rule on the site's own host, or through WordPress as a proxy). Each request carries the page address and the referrer, the browser's user agent and language (from which the engine derives browser, system and device class), time on page and scroll depth, and the events the script records. With the WordPress proxy, WordPress fetches the script from the engine, keeps a checked copy, and forwards each post to the engine with the visitor's address in a header.
-* **Store events (with WooCommerce):** when a visitor views a product or a list, changes the cart, applies a coupon or starts the checkout, the visitor's page sends that event with the product id, SKU, name, price, currency, category and quantity, or for a list its name, page and product ids, and for the cart its line and unit counts, value and whether a coupon is used.
-* **Orders (with WooCommerce):** when an order is paid, refunded or cancelled, the WordPress server sends it from a background queue to the engine's keyed endpoint with the API key. The data sent is listed under Privacy above; no name, email address, postal address or payment detail is sent.
-* **Checks:** "Test connection" and "Send test" on the settings page call the engine's discovery, script and key check routes when the administrator clicks them. While the proxy is chosen, WordPress repeats the discovery and the proxy check once a day, and a paused order queue repeats the key check on its own.
+The plugin connects your site to one external service: the Cookieless Analytics engine. You run the engine yourself, for example on your own Cloudflare account, and enter its address on the settings page. The plugin author does not operate it, the plugin calls no other host, and nothing is sent before you save the engine URL and the site key.
 
-The engine's privacy model (what it stores, for how long, and what it never stores) is described at https://github.com/infinitnet/cookieless-analytics/wiki/Privacy-Model. The terms and the privacy policy that apply to the data are those of the site owner who runs the engine; the plugin adds a suggested text for the site's privacy policy.
+= What Is Sent, and When =
+
+* **Page views and events:** the visitor's browser loads the engine's script and sends the page address, referrer, user agent, language, time on page, scroll depth and recorded events. With the WordPress proxy, WordPress forwards each post and adds the visitor's address in a header.
+* **Store events with WooCommerce:** product and list views, cart changes, coupons and checkout start, with product id, SKU, name, price, currency, category and quantity, or the cart's counts and value.
+* **Orders with WooCommerce:** when an order is paid, refunded or cancelled, the WordPress server sends it from a background queue with the API key. The contents are listed under "What the Plugin Stores and Sends". No name, email address, postal address or payment detail is sent.
+* **Connection checks:** Test connection and Send test call the engine when an administrator clicks them. With the proxy chosen, WordPress repeats its checks once a day.
+
+= Terms and Privacy =
+
+The engine is yours, so its terms and privacy policy are your own. What the engine stores and for how long: [Cookieless Analytics privacy model](https://github.com/infinitnet/cookieless-analytics/wiki/Privacy-Model).
 
 == Screenshots ==
 1. Settings, Connection tab: engine URL, client site key, site id, API key and the Test connection result.
@@ -117,9 +131,13 @@ Cookieless Analytics 1.3.2 or newer for the page script, the opt-out control, th
 
 A proxy sends every visitor's events from the WordPress server's own address. Before 1.4.0 the engine cannot learn the visitor's address from a proxy, so all proxied visitors with the same browser, system and device class would merge into shared sessions. Engine 1.4.0 adds a per-site proxy secret that lets a proxy state the visitor's address, a `proxy: true` field in its discovery answer and a proxy check route that confirms the secret. The plugin offers the choice "This site, through WordPress" only when the discovery answer has that field, puts it in effect only after the proxy check passed, and repeats both checks once a day: a refused secret or a lost capability switches the tag back to the engine.
 
+= How do I set up the edge rule? =
+
+The edge rule is a rule in front of your site that answers the script path and the event path on your own domain by passing them on to the engine, with the engine's proxy secret and the visitor's address in two headers. The [edge rule guide](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/script-loading.md#this-site-through-my-edge-rule) has the steps, a Cloudflare Worker you can copy, the headers any server must send, and how to check that visitors stay apart.
+
 = How does the WordPress proxy work, and where does it not work? =
 
-WordPress serves the engine's script from its REST route `cawp/v1/s` as a hash checked copy and forwards the script's posts from the event path (by default `/_/e`) at the root of the site to the engine, with the visitor's address. The browser never contacts the engine. It works only for a site at the root of its domain whose web server passes unknown paths to WordPress (pretty permalinks on Apache, `try_files` on nginx); a subdirectory install keeps the direct tag and shows a notice. Behind a CDN or reverse proxy, set the trusted address header and the trusted proxy ranges on the Script tab, or posts are dropped for lack of a visitor address. Security plugins that block the REST API for visitors must allow the script route. Each page view costs at least two uncached PHP requests and one outbound call per event post. While the engine fails repeatedly, a breaker answers posts with 204 for a while and those page views are not counted.
+WordPress serves the engine's script from its REST route `cawp/v1/s` as a hash checked copy and forwards the script's posts from the event path (by default `/_/e`) at the root of the site to the engine, with the visitor's address. The browser never contacts the engine. It works only for a site at the root of its domain whose web server passes unknown paths to WordPress (pretty permalinks on Apache, `try_files` on nginx); a subdirectory install keeps the direct tag and shows a notice. Behind a CDN or reverse proxy, set the trusted address header and the trusted proxy ranges on the Script tab, or posts are dropped for lack of a visitor address. Security plugins that block the REST API for visitors must allow the script route. Reference: the [WordPress proxy section](https://github.com/infinitnet/cookieless-analytics-wp/blob/main/docs/setup.md#53-this-site-through-wordpress-engine-140) of the setup guide. Each page view costs at least two uncached PHP requests and one outbound call per event post. While the engine fails repeatedly, a breaker answers posts with 204 for a while and those page views are not counted.
 
 = Why does the proxied tag have no integrity attribute? =
 
@@ -154,6 +172,11 @@ Deleting the plugin always removes its scheduled actions (including the proxy's 
 Renewal, parent, switch and resubscribe orders are reported as purchases with their type when the extension's functions exist. Subscription status changes are not sent.
 
 == Changelog ==
+= 1.0.2 =
+* Adds a guide for the three tag sources, with the steps and a Worker example for the edge rule, and links to it and to the setup guide from the settings page and this listing.
+* Rewrites the External services section.
+* The plugin's URI is now its own product page.
+
 = 1.0.1 =
 * Rewrites the listing text: what cookieless analytics is, what the plugin does, what it stores and sends, and how to install it.
 

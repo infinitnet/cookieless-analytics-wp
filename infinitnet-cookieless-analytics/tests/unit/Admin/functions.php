@@ -48,6 +48,10 @@ function esc_url( string $url ): string {
 	return htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' );
 }
 
+function wp_kses_post( string $html ): string {
+	return $html;
+}
+
 function esc_html__( string $text, string $domain = 'default' ): string {
 	return esc_html( $text );
 }

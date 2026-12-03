@@ -124,6 +124,19 @@ final class SettingsPageTest extends AdminTestCase {
 		}
 	}
 
+	public function test_fields_and_tag_source_choices_link_to_their_setup_guide(): void {
+		$this->configure();
+
+		$connection = $this->render_tab( $this->page(), 'connection' );
+		self::assertStringContainsString( 'href="' . SettingsSchema::ENGINE_GUIDE . '" target="_blank" rel="noopener noreferrer">Setup guide', $connection );
+		self::assertStringContainsString( 'href="' . SettingsSchema::DOCS_BASE . 'setup.md#2-in-the-engine-admin"', $connection );
+		self::assertStringContainsString( '(opens in a new tab)', $connection );
+
+		$script = $this->render_tab( $this->page(), 'script' );
+		self::assertStringContainsString( 'script-loading.md#which-one-should-i-choose', $script );
+		self::assertStringContainsString( 'script-loading.md#set-up-the-edge-rule', $script );
+	}
+
 	public function test_connection_tab_never_prints_the_api_key(): void {
 		$options = $this->configure();
 		$options->set_api_key( self::API_KEY );

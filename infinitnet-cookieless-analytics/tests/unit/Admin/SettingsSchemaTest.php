@@ -28,6 +28,34 @@ final class SettingsSchemaTest extends AdminTestCase {
 		}
 	}
 
+	public function test_setup_guide_links_point_at_a_real_file_and_heading(): void {
+		$docs  = dirname( __DIR__, 4 ) . '/docs/';
+		$links = array_merge( SettingsSchema::docs(), SettingsSchema::tag_source_docs() );
+		self::assertNotSame( array(), $links );
+		foreach ( $links as $key => $url ) {
+			self::assertMatchesRegularExpression( '#^https://#', $url, $key );
+			if ( ! str_starts_with( $url, SettingsSchema::DOCS_BASE ) ) {
+				continue;
+			}
+			$rest = substr( $url, strlen( SettingsSchema::DOCS_BASE ) );
+			$file = strtok( $rest, '#' );
+			$id   = (string) strtok( '#' );
+			self::assertFileExists( $docs . $file, $key );
+			$slugs = array();
+			foreach ( (array) file( $docs . $file, FILE_IGNORE_NEW_LINES ) as $line ) {
+				if ( 1 === preg_match( '/^#{1,6}\s+(.+)$/', $line, $m ) ) {
+					$slugs[] = trim( (string) preg_replace( '/\s/', '-', (string) preg_replace( '/[^a-z0-9\s-]/', '', strtolower( $m[1] ) ) ), '-' );
+				}
+			}
+			if ( '' !== $id ) {
+				self::assertContains( $id, $slugs, $key . ' links to a heading that does not exist: ' . $url );
+			}
+		}
+		foreach ( array_keys( $links ) as $key ) {
+			self::assertTrue( isset( SettingsSchema::FIELDS[ $key ] ) || in_array( $key, SettingsSchema::tag_source_docs() ? array_keys( SettingsSchema::tag_source_docs() ) : array(), true ), $key . ' is not a field or a tag source choice' );
+		}
+	}
+
 	public function test_engine_baked_settings_have_no_control(): void {
 		$all = implode( ' ', array_keys( SettingsSchema::FIELDS ) );
 		foreach ( array( 'outbound', 'download', 'form', 'screen', 'link_rule', 'signal', 'gpc', 'dnt' ) as $word ) {

@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Infinitnet Cookieless Analytics for WooCommerce
- * Plugin URI:        https://github.com/infinitnet/cookieless-analytics-wp
+ * Plugin URI:        https://infinitnet.io/cookieless-analytics-wordpress-plugin/
  * Description:       Connects this site and its WooCommerce shop to a Cookieless Analytics install: prints the page script, offers the opt-out control and reports the store funnel and its revenue.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Infinitnet
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '1.0.1';
+const VERSION     = '1.0.2';
 const MIN_PHP     = '8.1';
 const MIN_WP      = '7.0';
 const MIN_WC      = '11.2';
